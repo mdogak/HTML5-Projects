@@ -5,7 +5,7 @@ const pack=[
  ['Flint','Granite Pass',[2.3,1.65]],
  ['Willow','Glacier Lake',[1.6,3.2]]
 ];
-let session=0,mode,phase='home',round=0,points=0,notes=[],began=null,lastEnd=0,held=false,voiceOpen=false,mouth=0,shown=0,model,modelPromise,ctx,recording,bufferPromise,analyser,wave,streams=[],micSource,version=0,playing=new Set(),liveCall=null,lastVideo=-1,seen=-Infinity,noise=.004,lastInfer=0,base=0,lastFrame=0,responseStart=0,artReady=false;
+let session=0,mode,phase='home',round=0,points=0,notes=[],began=null,lastEnd=0,held=false,voiceOpen=false,mouth=0,shown=0,model,modelPromise,ctx,recording,bufferPromise,analyser,wave,streams=[],micSource,version=0,playing=new Set(),liveCall=null,lastVideo=-1,seen=-Infinity,noise=.0015,lastInfer=0,base=0,lastFrame=0,responseStart=0,artReady=false;
 const art=el('art'),pup=new Image();pup.src='pup.webp';
 const canvas=document.createElement('canvas');canvas.style.cssText='position:absolute;inset:0;margin:auto;max-width:100%;height:100%;width:100%;object-fit:contain;z-index:-2;pointer-events:none';canvas.hidden=true;art.after(canvas);
 const brush=canvas.getContext('2d');
@@ -98,7 +98,7 @@ function badge(){el('tracking').textContent=mode==='touch'?'Touch':mode==='quiet
 async function stream(constraints,token){const s=await navigator.mediaDevices.getUserMedia(constraints);if(token!==session){s.getTracks().forEach(t=>t.stop());throw Error('cancelled')}streams.push(s);return s}
 async function camera(token,s){const v=el('cam');v.srcObject=s;await v.play();if(!modelPromise)modelPromise=(async()=>{const root='https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.22-rc.20250304',lib=await import(root+'/vision_bundle.mjs'),files=await lib.FilesetResolver.forVisionTasks(root+'/wasm');return lib.FaceLandmarker.createFromOptions(files,{baseOptions:{modelAssetPath:'https://storage.googleapis.com/mediapipe-models/face_landmarker/face_landmarker/float16/1/face_landmarker.task'},numFaces:1,runningMode:'VIDEO'})})().catch(e=>{modelPromise=null;throw e});model=await modelPromise}
 function mic(s){micSource=ctx.createMediaStreamSource(s);analyser=ctx.createAnalyser();analyser.fftSize=1024;wave=new Float32Array(1024);micSource.connect(analyser)}
-async function start(choice){const request=++session;version++;phase='saving';await finishMovie();if(request!==session)return;cleanup();let token=session;mode=choice;phase='setup';round=points=0;noise=.004;el('intro').hidden=true;art.hidden=true;canvas.hidden=false;el('play').hidden=el('top').hidden=false;el('pack').replaceChildren();joined.clear();paint(0);el('beats').replaceChildren();el('location').textContent='High country';el('wolf').textContent='The pack';text('Entering the valley','Allow camera access for the puppy’s muzzle. Mic mode also listens for your howl.');buttons();badge();
+async function start(choice){const request=++session;version++;phase='saving';await finishMovie();if(request!==session)return;cleanup();let token=session;mode=choice;phase='setup';round=points=0;noise=.0015;el('intro').hidden=true;art.hidden=true;canvas.hidden=false;el('play').hidden=el('top').hidden=false;el('pack').replaceChildren();joined.clear();paint(0);el('beats').replaceChildren();el('location').textContent='High country';el('wolf').textContent='The pack';text('Entering the valley','Allow camera access for the puppy’s muzzle. Mic mode also listens for your howl.');buttons();badge();
 try{ctx??=new (window.AudioContext||window.webkitAudioContext)();await ctx.resume();bufferPromise??=fetch('yellowstone.mp3').then(r=>r.arrayBuffer()).then(b=>ctx.decodeAudioData(b)).catch(e=>{bufferPromise=null;throw e});recording=await bufferPromise}catch{if(token===session){text('Audio unavailable','Return home and try again to load the recorded wolf calls.')}return}
 if(token!==session)return;
 const filming=el('film').checked,video={facingMode:'user',width:{ideal:720}},audio={echoCancellation:true,noiseSuppression:false,autoGainControl:true};
@@ -145,8 +145,8 @@ if(ctx.state!=='running'){
  phase='audioPaused';text('Enable wolf audio','Tap below to hear the call.');buttons('Play wolf call');return
 }el('beats').hidden=false;activeBeat=null;phase='listen';held=false;began=null;notes=[];const [name,place,pattern]=pack[round];el('wolf').textContent=name+' · '+place;el('location').textContent=joined.size+' / '+pack.length+' wolves';el('beats').replaceChildren(...pattern.map(d=>{let i=document.createElement('i');i.style.flex=d;return i}));text('Listen to '+name,'Watch the gold bars for the length of each howl.');buttons();await wait(450);
 for(let i=0;i<pattern.length;i++){if(serial!==version)return;beginBeat(i,performance.now());sound(pattern[i],1);await wait(pattern[i]*1000);if(serial!==version)return;fillBeat(i,1);activeBeat=null;await wait(340)}
-if(serial!==version)return;clearBars();phase='answer';responseStart=performance.now();voiceOpen=false;lastEnd=0;text('Your turn',mode==='voice'?'Follow the gold bars with your howl. You can take a breath between calls.':mode==='quiet'?'Open your mouth for a howl, then close it to welcome the wolf.':'Hold the button for a howl, then release it to welcome the wolf.');el('message').textContent+=' Tap Done howling when you finish.';buttons('',true,true)}
-function evaluate(){
+if(serial!==version)return;clearBars();phase='answer';responseStart=performance.now();voiceOpen=false;voiceUntil=0;lastEnd=0;text('Your turn',mode==='voice'?'Follow the gold bars with your howl. You can take a breath between calls.':mode==='quiet'?'Open your mouth for a howl, then close it to welcome the wolf.':'Hold the button for a howl, then release it to welcome the wolf.');el('message').textContent+=' Full bars advance automatically. You can also tap Done howling.';buttons('',true,true)}
+function evaluate(autoAdvance=false){
  if(phase!=='answer'||!notes.length)return;
  const duration=notes.reduce((sum,n)=>sum+n.length,0),target=pack[round][2].reduce((sum,d)=>sum+d,0);
  const bonus=Math.round(50*Math.min(1,duration/target,target/duration));
@@ -157,6 +157,8 @@ function evaluate(){
  }else{text(pack[round][0]+' slips away','Try a slightly longer howl for the next wolf.')}
  el('location').textContent=joined.size+' / '+pack.length+' wolves';
  buttons(round===pack.length-1?'Finish':'Next wolf');
+ if(autoAdvance){const token=version;setTimeout(()=>{if(token===version&&phase==='transition')advanceWolf()},1000)}
+
 }
 let lastSignal=0;
 function replyBars(seconds){
@@ -171,7 +173,7 @@ function input(on,now){
   if(!on)return;
   began=now;voicedSeconds=0;previousFrame=now;wasVoicing=false;recordHowl();
   buttons('Done howling',false,true);el('title').textContent='Your howl';
-  el('message').textContent='Take a breath or keep going. Tap Done howling when you finish.';
+  el('message').textContent='Take a breath or keep going. Full bars advance automatically. You can also tap Done howling.';
  }
  if(on&&wasVoicing)voicedSeconds+=Math.min(.15,(now-previousFrame)/1000);
  previousFrame=now;
@@ -179,19 +181,31 @@ function input(on,now){
  if(!on&&wasVoicing&&liveCall){try{liveCall.stop()}catch{}liveCall=null}
  wasVoicing=on;
  replyBars(voicedSeconds);
+ const targetSeconds=pack[round][2].reduce((sum,d)=>sum+d,0);
+ if(voicedSeconds>=targetSeconds)submitReply(true);
 }
-function submitReply(){
+function submitReply(autoAdvance=false){
  if(phase!=='answer'||began===null)return;
  notes=[{length:voicedSeconds}];began=null;held=false;
  if(liveCall){try{liveCall.stop()}catch{}liveCall=null}
- evaluate();
+ evaluate(autoAdvance);
 }
 function finale(){phase='final';began=null;lastEnd=performance.now();el('beats').hidden=true;buttons('Play again');text('Your pack is home',joined.size+' of '+pack.length+' wolves joined · '+points+' rhythm points.');el('wolf').textContent=Array.from(joined,i=>pack[i][0]).join(' · ');finishMovie();sound(3.4,.83,.5)}
-el('next').onclick=()=>{if(phase==='answer')submitReply();else if(phase==='audioPaused'){ctx.resume().then(listen).catch(()=>text('Audio paused','Tap Play wolf call to retry.'))}else if(phase==='transition'){if(round===pack.length-1)finale();else{round++;listen()}}else if(phase==='final')home()};el('home').onclick=home;el('repeat').onclick=()=>{pauseMovie();listen()};for(let m of ['voice','quiet','touch'])el(m).onclick=()=>start(m);
+el('next').onclick=()=>{if(phase==='answer')submitReply();else if(phase==='audioPaused'){ctx.resume().then(listen).catch(()=>text('Audio paused','Tap Play wolf call to retry.'))}else if(phase==='transition')advanceWolf();else if(phase==='final')home()};el('home').onclick=home;el('repeat').onclick=()=>{pauseMovie();listen()};for(let m of ['voice','quiet','touch'])el(m).onclick=()=>start(m);
 el('hold').onpointerdown=e=>{e.preventDefault();el('hold').setPointerCapture(e.pointerId);held=true;};
 el('hold').onlostpointercapture=()=>held=false;window.addEventListener('pagehide',home);
+let voiceUntil=0;
+function detectVoice(rms,now){
+ // Adapt only to very quiet input so a soft sustained howl stays detectable.
+ if(phase==='answer'&&!voiceOpen&&rms<.0015)noise=.99*noise+.01*rms;
+ const threshold=Math.max(.002,noise*1.6);
+ if(rms>threshold)voiceUntil=now+280;
+ return phase==='answer'&&now<voiceUntil;
+}
+function advanceWolf(){if(phase!=='transition')return;if(round===pack.length-1)finale();else{round++;listen()}}
 function frame(now){if(activeBeat&&(phase==='listen'||phase==='answer'))fillBeat(activeBeat.index,((phase==='answer'?lastSignal:now)-activeBeat.start)/activeBeat.duration);if(phase!=='home'){const video=el('cam');if(model&&video.readyState>=2&&now-lastInfer>75&&video.currentTime!==lastVideo){lastInfer=now;lastVideo=video.currentTime;try{let p=model.detectForVideo(video,now).faceLandmarks[0];if(p){mouth=Math.min(1,Math.max(0,(Math.hypot(p[13].x-p[14].x,p[13].y-p[14].y)/Math.max(.001,Math.hypot(p[33].x-p[263].x,p[33].y-p[263].y))-.018)*4.8));seen=now}}catch{}}
-let visible=now-seen<450;if(!visible)mouth=0;let rms=0;if(analyser){analyser.getFloatTimeDomainData(wave);for(let v of wave)rms+=v*v;rms=Math.sqrt(rms/wave.length);if(!voiceOpen&&phase==='answer'&&rms<.025)noise=.97*noise+.03*rms;voiceOpen=rms>Math.max(voiceOpen?.006:.011,noise*(voiceOpen?1.3:1.75))}
+let visible=now-seen<450;if(!visible)mouth=0;let rms=0;if(analyser){analyser.getFloatTimeDomainData(wave);for(let v of wave)rms+=v*v;rms=Math.sqrt(rms/wave.length);voiceOpen=detectVoice(rms,now)}
 if(phase==='answer'){if(now-responseStart>4500&&!notes.length&&began===null)el('message').textContent='Try a relaxed “awoooo,” or press and release Hold to howl.';if(now-responseStart>600&&now-seen>1200&&mode==='quiet')el('tracking').textContent='Face the camera or hold';else if(mode==='voice'&&!visible)el('tracking').textContent='Mic · face camera for muzzle';else badge();input(held||(mode==='voice'?voiceOpen:mode==='quiet'&&mouth>(began===null?.29:.19)),now)}
 if(phase==='final'){const call=held||(mode==='voice'?voiceOpen:mode==='quiet'&&mouth>.3);if(call&&began===null&&now-lastEnd>700){began=now;sound(2.1,1.14,.48);sound(2.8,.82,.36)}else if(!call&&began!==null){began=null;lastEnd=now}}const wanted=held?1:visible?mouth:mode==='voice'&&voiceOpen?.85:0;shown+=(wanted-shown)*.42;if(now-lastFrame>35&&Math.abs(shown-base)>.009){paint(shown);base=shown;lastFrame=now}}
 requestAnimationFrame(frame)}requestAnimationFrame(frame)
+
