@@ -3,8 +3,7 @@ const pack=[
  ['Ash','Birch Hollow',[3.7]],
  ['Juniper','Silver Creek',[2.9]],
  ['Flint','Granite Pass',[2.3,1.65]],
- ['Willow','Glacier Lake',[1.6,3.2]],
- ['Luna','Moonrise Summit',[3.6,2.4]]
+ ['Willow','Glacier Lake',[1.6,3.2]]
 ];
 let session=0,mode,phase='home',round=0,points=0,notes=[],began=null,lastEnd=0,held=false,voiceOpen=false,mouth=0,shown=0,model,modelPromise,ctx,recording,bufferPromise,analyser,wave,streams=[],micSource,version=0,playing=new Set(),liveCall=null,lastVideo=-1,seen=-Infinity,noise=.004,lastInfer=0,base=0,lastFrame=0,responseStart=0,artReady=false;
 const art=el('art'),pup=new Image();pup.src='pup.webp';
@@ -21,7 +20,30 @@ pup.onload=()=>{canvas.width=pup.naturalWidth;canvas.height=pup.naturalHeight;ar
 function stopSounds(){for(let src of playing){try{src.stop()}catch{}}playing.clear();liveCall=null}
 function sound(duration,pitch=1,volume=.8){if(!recording||!ctx)return;let s=ctx.createBufferSource(),g=ctx.createGain(),t=ctx.currentTime;s.buffer=recording;s.playbackRate.value=pitch;g.gain.setValueAtTime(.001,t);g.gain.exponentialRampToValueAtTime(volume,t+.04);g.gain.setValueAtTime(volume,t+Math.max(.05,duration-.1));g.gain.exponentialRampToValueAtTime(.001,t+duration);s.connect(g).connect(ctx.destination);playing.add(s);s.onended=()=>{playing.delete(s);s.disconnect();g.disconnect()};s.start(t,0);s.stop(t+duration);return s}
 let movie=null,savedFile=null,movieURL='';
-let firstHowlTime;
+let firstHowlTime,finishingMovie=null;
+function showMovie(file){
+ if(movieURL)URL.revokeObjectURL(movieURL);
+ savedFile=file;movieURL=URL.createObjectURL(file);
+ el('saveMovie').hidden=el('homeSaveMovie').hidden=false;
+}
+const videoStore=new Promise((resolve,reject)=>{
+ const request=indexedDB.open('wolf-howls',1);
+ request.onupgradeneeded=()=>request.result.createObjectStore('recordings');
+ request.onsuccess=()=>resolve(request.result);request.onerror=()=>reject(request.error);
+});
+async function retainMovie(file){
+ try{const db=await videoStore;const tx=db.transaction('recordings','readwrite');tx.objectStore('recordings').put(file,'latest');
+ await new Promise((resolve,reject)=>{tx.oncomplete=resolve;tx.onerror=()=>reject(tx.error);tx.onabort=()=>reject(tx.error)});
+ }catch{movieStatus('Video ready. Save it before closing this page.')}
+}
+async function restoreMovie(){
+ try{const db=await videoStore;const req=db.transaction('recordings').objectStore('recordings').get('latest');
+ const file=await new Promise((resolve,reject)=>{req.onsuccess=()=>resolve(req.result);req.onerror=()=>reject(req.error)});
+ if(file&&!savedFile)showMovie(file);
+ }catch{}
+}
+restoreMovie();
+
 function movieTimestamp(date){
  const pad=n=>String(n).padStart(2,'0');
  return date.getFullYear()+'-'+pad(date.getMonth()+1)+'-'+pad(date.getDate())+'_'+[date.getHours(),date.getMinutes(),date.getSeconds()].map(pad).join('-');
@@ -29,7 +51,7 @@ function movieTimestamp(date){
 function movieStatus(message){el('movieStatus').textContent=message}
 function discardMovie(){
  if(movie){movie.onstop=null;if(movie.state!=='inactive')movie.stop();movie=null}
- if(movieURL)URL.revokeObjectURL(movieURL);movieURL='';savedFile=null;el('saveMovie').hidden=true;movieStatus('');
+ movieStatus('');
 }
 function usableTrack(t){return t.readyState==='live'&&t.enabled&&!t.muted}
 function prepareMovie(){
@@ -45,7 +67,7 @@ function prepareMovie(){
    const blob=new Blob(chunks,{type:rec.mimeType||chunks[0]?.type||'video/mp4'});
    if(!blob.size){movieStatus('No video was captured.');return}
    savedFile=new File([blob],'My-wolf-howls_'+movieTimestamp(firstHowlTime)+'.'+(blob.type.includes('webm')?'webm':'mp4'),{type:blob.type});
-   movieURL=URL.createObjectURL(savedFile);el('saveMovie').hidden=false;movieStatus('Your howl video is ready.');
+   showMovie(savedFile);movieStatus('Your howl video is ready.');retainMovie(savedFile);
   };
   movieStatus('Selfie video + microphone ready');
  }catch{movieStatus('Selfie recording unavailable in this browser.')}
@@ -53,21 +75,30 @@ function prepareMovie(){
 function recordHowl(){if(!movie)return;if(!movie.stream.getAudioTracks().some(usableTrack)){movieStatus('Microphone interrupted. Check your microphone before recording.');return}try{if(movie.state==='inactive'){movie.start();firstHowlTime=new Date()}else if(movie.state==='paused')movie.resume();movieStatus('● Recording your howl')}catch{movieStatus('Could not start selfie recording.')}}
 function pauseMovie(){if(movie?.state==='recording'){movie.pause();movieStatus('Selfie recording paused')}}
 function releaseDevices(){streams.forEach(s=>s.getTracks().forEach(t=>t.stop()));streams=[];el('cam').srcObject=null;analyser=null;micSource?.disconnect();micSource=null}
-function finishMovie(){if(movie&&movie.state!=='inactive'){movieStatus('Preparing your video…');const token=session;movie.addEventListener('stop',()=>{if(token===session)releaseDevices()},{once:true});movie.stop()}else releaseDevices()}
-el('saveMovie').onclick=async()=>{
+function finishMovie(){
+ if(finishingMovie)return finishingMovie;
+ if(!movie||movie.state==='inactive'){releaseDevices();return Promise.resolve()}
+ movieStatus('Preparing your video…');
+ finishingMovie=new Promise(resolve=>{
+  movie.addEventListener('stop',()=>{releaseDevices();finishingMovie=null;resolve()},{once:true});
+  movie.stop();
+ });
+ return finishingMovie;
+}
+el('saveMovie').onclick=el('homeSaveMovie').onclick=async()=>{
  if(!savedFile)return;
  try{if(navigator.canShare?.({files:[savedFile]})){await navigator.share({files:[savedFile]});return}}catch(e){if(e.name==='AbortError')return}
  const link=document.createElement('a');link.href=movieURL;link.download=savedFile.name;document.body.append(link);link.click();link.remove();
 };
 function cleanup(){discardMovie();session++;version++;stopSounds();streams.forEach(s=>s.getTracks().forEach(t=>t.stop()));streams=[];micSource?.disconnect();micSource=null;analyser=null;el('cam').srcObject=null;held=voiceOpen=false;mouth=0;seen=-Infinity;lastVideo=-1}
-function home(){cleanup();phase='home';canvas.hidden=true;joined.clear();art.hidden=false;el('intro').hidden=false;el('play').hidden=el('top').hidden=true}
+async function home(){const request=++session;version++;phase='saving';await finishMovie();if(request!==session)return;cleanup();phase='home';canvas.hidden=true;joined.clear();art.hidden=false;el('intro').hidden=false;el('play').hidden=el('top').hidden=true}
 function buttons(next='',repeat=false,hold=false){el('next').hidden=!next;el('next').textContent=next;el('repeat').hidden=!repeat;el('hold').hidden=!hold}
 function text(title,message){el('title').textContent=title;el('message').textContent=message}
 function badge(){el('tracking').textContent=mode==='touch'?'Touch':mode==='quiet'?'Quiet · camera':analyser?'Mic on':'Mic unavailable'}
 async function stream(constraints,token){const s=await navigator.mediaDevices.getUserMedia(constraints);if(token!==session){s.getTracks().forEach(t=>t.stop());throw Error('cancelled')}streams.push(s);return s}
 async function camera(token,s){const v=el('cam');v.srcObject=s;await v.play();if(!modelPromise)modelPromise=(async()=>{const root='https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.22-rc.20250304',lib=await import(root+'/vision_bundle.mjs'),files=await lib.FilesetResolver.forVisionTasks(root+'/wasm');return lib.FaceLandmarker.createFromOptions(files,{baseOptions:{modelAssetPath:'https://storage.googleapis.com/mediapipe-models/face_landmarker/face_landmarker/float16/1/face_landmarker.task'},numFaces:1,runningMode:'VIDEO'})})().catch(e=>{modelPromise=null;throw e});model=await modelPromise}
 function mic(s){micSource=ctx.createMediaStreamSource(s);analyser=ctx.createAnalyser();analyser.fftSize=1024;wave=new Float32Array(1024);micSource.connect(analyser)}
-async function start(choice){cleanup();let token=session;mode=choice;phase='setup';round=points=0;noise=.004;el('intro').hidden=true;art.hidden=true;canvas.hidden=false;el('play').hidden=el('top').hidden=false;el('pack').replaceChildren();joined.clear();paint(0);el('beats').replaceChildren();el('location').textContent='High country';el('wolf').textContent='The pack';text('Entering the valley','Allow camera access for the puppy’s muzzle. Mic mode also listens for your howl.');buttons();badge();
+async function start(choice){const request=++session;version++;phase='saving';await finishMovie();if(request!==session)return;cleanup();let token=session;mode=choice;phase='setup';round=points=0;noise=.004;el('intro').hidden=true;art.hidden=true;canvas.hidden=false;el('play').hidden=el('top').hidden=false;el('pack').replaceChildren();joined.clear();paint(0);el('beats').replaceChildren();el('location').textContent='High country';el('wolf').textContent='The pack';text('Entering the valley','Allow camera access for the puppy’s muzzle. Mic mode also listens for your howl.');buttons();badge();
 try{ctx??=new (window.AudioContext||window.webkitAudioContext)();await ctx.resume();bufferPromise??=fetch('yellowstone.mp3').then(r=>r.arrayBuffer()).then(b=>ctx.decodeAudioData(b)).catch(e=>{bufferPromise=null;throw e});recording=await bufferPromise}catch{if(token===session){text('Audio unavailable','Return home and try again to load the recorded wolf calls.')}return}
 if(token!==session)return;
 const filming=el('film').checked,video={facingMode:'user',width:{ideal:720}},audio={echoCancellation:true,noiseSuppression:false,autoGainControl:true};
@@ -124,7 +155,7 @@ function evaluate(){
   points+=50+bonus;recruit(round);const member=document.createElement('span');member.textContent=pack[round][0];el('pack').append(member);
   text(pack[round][0]+' joins the pack!',(50+bonus)+' rhythm points');
  }else{text(pack[round][0]+' slips away','Try a slightly longer howl for the next wolf.')}
- el('location').textContent=joined.size+' / 5 wolves';
+ el('location').textContent=joined.size+' / '+pack.length+' wolves';
  buttons(round===pack.length-1?'Finish':'Next wolf');
 }
 let lastSignal=0;
@@ -155,7 +186,7 @@ function submitReply(){
  if(liveCall){try{liveCall.stop()}catch{}liveCall=null}
  evaluate();
 }
-function finale(){phase='final';began=null;lastEnd=performance.now();el('beats').hidden=true;buttons('Play again');text('Your pack is home',joined.size+' of 5 wolves joined · '+points+' rhythm points.');el('wolf').textContent=Array.from(joined,i=>pack[i][0]).join(' · ');finishMovie();sound(3.4,.83,.5)}
+function finale(){phase='final';began=null;lastEnd=performance.now();el('beats').hidden=true;buttons('Play again');text('Your pack is home',joined.size+' of '+pack.length+' wolves joined · '+points+' rhythm points.');el('wolf').textContent=Array.from(joined,i=>pack[i][0]).join(' · ');finishMovie();sound(3.4,.83,.5)}
 el('next').onclick=()=>{if(phase==='answer')submitReply();else if(phase==='audioPaused'){ctx.resume().then(listen).catch(()=>text('Audio paused','Tap Play wolf call to retry.'))}else if(phase==='transition'){if(round===pack.length-1)finale();else{round++;listen()}}else if(phase==='final')home()};el('home').onclick=home;el('repeat').onclick=()=>{pauseMovie();listen()};for(let m of ['voice','quiet','touch'])el(m).onclick=()=>start(m);
 el('hold').onpointerdown=e=>{e.preventDefault();el('hold').setPointerCapture(e.pointerId);held=true;};
 el('hold').onlostpointercapture=()=>held=false;window.addEventListener('pagehide',home);
