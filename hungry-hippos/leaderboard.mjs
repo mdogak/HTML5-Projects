@@ -1,76 +1,114 @@
 const endpoint = 'https://mdogak-hippo-scores.honedepoch3.chatgpt.site/scores';
-const key = 'hippo-leaderboard-v1';
+const storageKey = 'hippo-leaderboard-v1';
 let player = {};
-try { player = JSON.parse(localStorage.getItem(key)) || {}; } catch {}
-const panel = document.createElement('section');
-panel.tabIndex = -1;
-panel.innerHTML = `<h2>Leaderboard</h2>
-<label>Public nickname <input maxlength="16" placeholder="Choose a nickname" autocomplete="off"></label>
-<div><button type="button" data-save>Save to leaderboard</button></div>
-<p data-best></p><p data-status role="status"></p><ol></ol>
-<button type="button" data-refresh>Refresh scores</button>`;
-document.querySelector('aside').append(panel);
-const find = selector => panel.querySelector(selector);
-const nickname = find('input');
-const status = find('[data-status]');
-nickname.value = player.nickname || '';
-function remember() { try { localStorage.setItem(key, JSON.stringify(player)); } catch {} }
-function showBest() {
-  find('[data-best]').textContent = Number.isInteger(player.best) ? 'Personal best: ' + player.best + ' points' : 'Finish a full round to set your personal best.';
+try { player = JSON.parse(localStorage.getItem(storageKey)) || {}; } catch {}
+const profiles = new Map(Array.isArray(player.profiles) ? player.profiles : []);
+if (player.nickname && player.token) profiles.set(player.nickname.toLowerCase(), player.token);
+
+const dialog = document.createElement('dialog');
+dialog.className = 'score-dialog';
+dialog.setAttribute('aria-labelledby', 'score-heading');
+dialog.innerHTML = `<h2 id="score-heading"></h2>
+<form><p>Enter your name if you want to save your score to the leaderboard.</p>
+<label>Public nickname <input required maxlength="16" autocomplete="off" autocapitalize="words"></label>
+<p data-error role="status"></p><div><button type="button" data-skip>Skip</button> <button type="submit">OK</button></div></form>
+<section hidden><p data-result></p><ol></ol><p data-status role="status"></p>
+<button type="button" data-refresh>Refresh</button> <button type="button" data-close>Close</button></section>`;
+document.body.append(dialog);
+const find = selector => dialog.querySelector(selector);
+const form = find('form');
+const input = find('input');
+const board = find('section');
+let pendingScore;
+let saving = false;
+let fetchNumber = 0;
+
+function openDialog() {
+  if (!dialog.open) dialog.showModal();
 }
-let refreshNumber = 0;
+
+export function showLeaderboard(message = '') {
+  ++fetchNumber;
+  form.hidden = true;
+  board.hidden = false;
+  find('h2').textContent = 'Leaderboard';
+  find('[data-result]').textContent = message;
+  openDialog();
+  find('[data-close]').focus();
+  void refresh();
+}
+
 async function refresh() {
-  const current = ++refreshNumber;
+  const version = ++fetchNumber;
+  const status = find('[data-status]');
   const list = find('ol');
+  list.replaceChildren();
+  status.textContent = 'Loading scores…';
   try {
     const response = await fetch(endpoint);
     if (!response.ok) throw Error();
     const scores = await response.json();
-    if (current !== refreshNumber) return;
+    if (version !== fetchNumber) return;
     list.replaceChildren(...scores.map(({nickname, best}) => {
-      const li = document.createElement('li');
-      li.textContent = nickname + ' · ' + best + ' points';
-      return li;
+      const item = document.createElement('li');
+      item.textContent = nickname + ' · ' + best + ' points';
+      return item;
     }));
-    if (!scores.length) status.textContent = 'No scores posted yet.';
-  } catch { if (current === refreshNumber) status.textContent = 'Leaderboard unavailable. Tap Refresh scores to retry.'; }
+    status.textContent = scores.length ? '' : 'No scores posted yet.';
+  } catch {
+    if (version === fetchNumber) status.textContent = 'Could not load scores. Tap Refresh to try again.';
+  }
 }
-let saving = false;
-async function save() {
-  if (saving || !player.nickname || !Number.isInteger(player.best)) return;
+
+export function recordScore(score) {
+  ++fetchNumber;
+  pendingScore = score;
+  form.hidden = false;
+  board.hidden = true;
+  find('h2').textContent = 'Your score: ' + score;
+  find('[data-error]').textContent = '';
+  input.value = player.nickname || '';
+  openDialog();
+  input.focus();
+  input.select();
+}
+
+form.onsubmit = async event => {
+  event.preventDefault();
+  if (saving) return;
+  const name = input.value.trim();
+  const error = find('[data-error]');
+  if (!/^[A-Za-z0-9 _-]{1,16}$/.test(name)) {
+    error.textContent = 'Use 1–16 letters, numbers, spaces, dashes or underscores.';
+    input.focus();
+    return;
+  }
+  const id = name.toLowerCase();
+  if (!profiles.has(id)) {
+    const bytes = crypto.getRandomValues(new Uint8Array(32));
+    profiles.set(id, Array.from(bytes, n => n.toString(16).padStart(2, '0')).join(''));
+  }
+  const token = profiles.get(id);
+  player.profiles = [...profiles];
+  try { localStorage.setItem(storageKey, JSON.stringify(player)); } catch {}
   saving = true;
-  const submitted = player.best;
-  const submittedName = player.nickname;
-  let succeeded = false;
+  for (const control of form.elements) control.disabled = true;
+  error.textContent = 'Saving…';
   try {
     const response = await fetch(endpoint, {method:'POST', headers:{'Content-Type':'application/json'},
-      body:JSON.stringify({token:player.token, nickname:submittedName, score:submitted})});
+      body:JSON.stringify({token, nickname:name, score:pendingScore}), signal:AbortSignal.timeout(15000)});
     if (!response.ok) throw Error();
-    const record = await response.json();
-    player.best = Math.max(player.best,record.best);
-    remember(); showBest();
-    status.textContent = 'Score saved.';
-    succeeded = true;
-    await refresh();
-  } catch { status.textContent = 'Could not post your score. Tap Save to leaderboard to retry.'; }
-  finally { saving = false; }
-  if (succeeded && (player.best > submitted || player.nickname !== submittedName)) void save();
-}
-find('[data-save]').onclick = () => {
-  const name = nickname.value.trim();
-  if (!/^[a-zA-Z0-9 _-]{1,16}$/.test(name)) {
-    status.textContent = 'Enter 1–16 letters, numbers, spaces, dashes or underscores.'; nickname.focus(); return;
+    const {best} = await response.json();
+    Object.assign(player, {nickname:name, token, best});
+    try { localStorage.setItem(storageKey, JSON.stringify(player)); } catch {}
+    showLeaderboard('Score saved for ' + name + '. Personal best: ' + best + ' points.');
+  } catch {
+    error.textContent = 'Could not save your score. Tap OK to retry or Skip to continue.';
+  } finally {
+    saving = false;
+    for (const control of form.elements) control.disabled = false;
   }
-  player.nickname = name;
-  player.token ||= Array.from(crypto.getRandomValues(new Uint8Array(32)), n => n.toString(16).padStart(2,'0')).join('');
-  remember();
-  status.textContent = 'Your best score will post as ' + name + ' after a full round.';
-  void save();
 };
+dialog.oncancel = event => { if (saving) event.preventDefault(); };
+find('[data-close]').onclick = find('[data-skip]').onclick = () => dialog.close();
 find('[data-refresh]').onclick = refresh;
-export function recordScore(score) {
-  player.best = Number.isInteger(player.best) ? Math.max(score,player.best) : score;
-  remember(); showBest(); void save();
-}
-export function showLeaderboard() { panel.focus(); panel.scrollIntoView({block:'start'}); void refresh(); }
-showBest(); void refresh();
