@@ -26,7 +26,7 @@ let model,stream,playing=false,session=0,raf,balls,labels,mouth,closed,score,tim
 const colors=['#ffbf58','#a4e4ce','#eca4ba','#baa3ef'];
 function cleanup(){playing=false;session++;cancelAnimationFrame(raf);stream?.getTracks().forEach(t=>t.stop());stream=null;video.srcObject=null;$('#end').hidden=true;$('.hud').hidden=badge.hidden=true;cover.hidden=false;start.disabled=false}
 function finish(message){cleanup();$('#message').textContent=message;start.textContent='▶   Play again'}
-function completed(){if(time<=0) recordScore(score);finish('Round complete! '+score+' points · '+catches+' marble'+(catches===1?'':'s')+' caught.')}
+function completed(){finish('Round complete! '+score+' points · '+catches+' marble'+(catches===1?'':'s')+' caught.');recordScore(score)}
 function enterFullscreen(){
  document.body.classList.add('immersive');
  const request=document.documentElement.requestFullscreen||document.documentElement.webkitRequestFullscreen;
@@ -67,6 +67,6 @@ function tick(now){if(!playing)return;const dt=Math.min(.1,(now-last)/1000);last
 const scoresButton=document.createElement('button');
 scoresButton.type='button';
 scoresButton.textContent='Leaderboard';
-scoresButton.onclick=()=>{leaveFullscreen();requestAnimationFrame(showLeaderboard)};
+scoresButton.onclick=()=>showLeaderboard();
 start.after(scoresButton);
 start.onclick=begin;$('#end').onclick=()=>playing?completed():finish('Camera startup canceled.');window.addEventListener('pagehide',cleanup);document.addEventListener('visibilitychange',()=>{if(document.hidden&&(playing||start.disabled))finish('Round ended when the game went into the background. Final score: '+(score||0)+'.')})
