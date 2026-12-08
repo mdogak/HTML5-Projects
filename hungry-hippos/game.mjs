@@ -1,3 +1,4 @@
+import { recordScore, showLeaderboard } from './leaderboard.mjs';
 import {jawPose, drawHippo, paintPond} from './avatar.mjs';
 import {biteBonus,mouthPoint,caught} from './physics.mjs';
 const $=s=>document.querySelector(s),video=$('video'),canvas=$('canvas'),ctx=canvas.getContext('2d'),start=$('#start'),badge=$('#state'),cover=$('#cover');
@@ -25,7 +26,7 @@ let model,stream,playing=false,session=0,raf,balls,labels,mouth,closed,score,tim
 const colors=['#ffbf58','#a4e4ce','#eca4ba','#baa3ef'];
 function cleanup(){playing=false;session++;cancelAnimationFrame(raf);stream?.getTracks().forEach(t=>t.stop());stream=null;video.srcObject=null;$('#end').hidden=true;$('.hud').hidden=badge.hidden=true;cover.hidden=false;start.disabled=false}
 function finish(message){cleanup();$('#message').textContent=message;start.textContent='▶   Play again'}
-function completed(){finish('Round complete! '+score+' points · '+catches+' marble'+(catches===1?'':'s')+' caught.')}
+function completed(){if(time<=0) recordScore(score);finish('Round complete! '+score+' points · '+catches+' marble'+(catches===1?'':'s')+' caught.')}
 function enterFullscreen(){
  document.body.classList.add('immersive');
  const request=document.documentElement.requestFullscreen||document.documentElement.webkitRequestFullscreen;
@@ -63,4 +64,9 @@ function tick(now){if(!playing)return;const dt=Math.min(.1,(now-last)/1000);last
  if(payoutUntil && now>=payoutUntil){$('#payout').textContent='';payoutUntil=0}
  if(mouth&&!avatarMode){ctx.strokeStyle=mouth.open?'#93ffbc':'#ffd67c';ctx.lineWidth=3;ctx.beginPath();ctx.ellipse(mouth.x,mouth.y,mouth.width/2,Math.max(3,mouth.gap/2),mouth.angle,0,Math.PI*2);ctx.stroke()}
  labels=labels.filter(v=>v.t>0);ctx.font='bold 26px system-ui';ctx.textAlign='center';for(const v of labels){v.t-=dt;v.y-=dt*25;ctx.strokeStyle='#264b3b';ctx.lineWidth=4;ctx.strokeText(v.text,v.x,v.y);ctx.fillStyle='#fff5ca';ctx.fillText(v.text,v.x,v.y)}$('#points').textContent=score;$('#time').textContent=Math.ceil(time);raf=requestAnimationFrame(tick)}
+const scoresButton=document.createElement('button');
+scoresButton.type='button';
+scoresButton.textContent='Leaderboard';
+scoresButton.onclick=()=>{leaveFullscreen();requestAnimationFrame(showLeaderboard)};
+start.after(scoresButton);
 start.onclick=begin;$('#end').onclick=()=>playing?completed():finish('Camera startup canceled.');window.addEventListener('pagehide',cleanup);document.addEventListener('visibilitychange',()=>{if(document.hidden&&(playing||start.disabled))finish('Round ended when the game went into the background. Final score: '+(score||0)+'.')})
