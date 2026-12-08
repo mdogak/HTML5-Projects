@@ -1,20 +1,56 @@
 {
   "company": {
     "articles": [],
-    "checked": "2026-12-08T01:59:48.228821+00:00"
+    "checked": "2026-12-08T13:13:57.428418+00:00"
   },
   "industry": {
     "articles": [
       {
-        "title": "Australia's Northern Star rebuffs revised $25.9 billion Gold Fields takeover bid - Reuters",
+        "title": "BKV Withdraws $475 Million Share Offering After $2 Billion Texas Oil and Gas Deal - Finance Monthly",
+        "link": "https://news.google.com/rss/articles/CBMiekFVX3lxTFBJalRBTk9yR215S1JUbGtMU0ZITlRoWXhFa2VLeVAtUk5VQk1LSHdTaE84YkNUYnRtZC1PUlR0eU52TXRHcjdBQkdEZnBNQWIzb1BBdXIyVVptUHhTV0tGaWV3RElSTTBsNy00WlNlNDZaRDhyekdmWVB3?oc=5",
+        "pubDate": "2026-12-08T10:34:18+00:00",
+        "source": "Finance Monthly"
+      },
+      {
+        "title": "$13.3B Kinetik Acquisition Makes Targa a Midstream Monster in the Delaware - East Daley",
+        "link": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxOdzlvVDZteW51NzJDenhjVlV0SmV2Q013bWpLUDBjM1pOdVFQd2YwYmoyWEZBQ3JablpHWVBmZW1DZDRUT3ViQk5yOS1FUG9lMVo4aV9oUkJHMVZQM0l1Nm5TMEVURm1kYmk1dFV3X0ljNFprZGRpYnZyWU91S05lRjhWOGhWN1RiY3RndUw5NEw0YndNai1MbVY1MmZVR25vVl9ydjJhRXZnUQ?oc=5",
+        "pubDate": "2026-12-08T09:00:04+00:00",
+        "source": "East Daley"
+      },
+      {
+        "title": "Australia's Northern Star rebuffs Gold Fields' sweetened $25.9 billion takeover bid - Reuters",
         "link": "https://news.google.com/rss/articles/CBMizAFBVV95cUxPWDNYTHNpcThveUpzSHBfQkhCUnBwS2t0STFhN0hmNDJpQ3VMc2JRaHAzRHpWVUdpUG15eTg3Ujh5SWF0WjlBR1d0cHFrWVZsSzRpSkM0RFJRRXdOZWJhSHpORFFXTkwyZTEwS2ZVQVo1QnlZWU9RSXVSVE1SQkduOXpoakNmNnhKUGxJTVdIa1M0SVhPUVFEZzN5Rm5aZ2xJRGY3c1JpQ0czM0FQTkhZVXhlTC1uR2JDREE1ckY5RU5hODduTkZqc2N4ZlE?oc=5",
-        "pubDate": "2026-12-07T23:45:23+00:00",
+        "pubDate": "2026-12-08T07:20:12+00:00",
         "source": "Reuters"
+      },
+      {
+        "title": "Ovintiv to Acquire CSV Midstream in $1.2 Billion Deal, Boosting Montney Operations - ChemAnalyst",
+        "link": "https://news.google.com/rss/articles/CBMisAFBVV95cUxQckdVRllva2d4c0xuY0JRSkFmSkNkV2JGeXF4YmRPWGI2ZnhaRE83QjYyemQzTGpnVXlqaUE4bjlNbjJwNkFBTXVybmpSakxJUnkwblRnSWpfdzhsMW9Fcl83UmxsX2J5dGhTVWVaM01ua21YbE1MdVhzX1VuRG5xUXI4YVlZUENJVDliM0pZSEFraEltdjFRSWVyQ2d0SjI0bXdUbWwzRFg4eGl3OWZBUw?oc=5",
+        "pubDate": "2026-12-08T06:43:53+00:00",
+        "source": "ChemAnalyst"
+      },
+      {
+        "title": "CSV Midstream Acquisition: Ovintiv Agrees to US$1.2bn Deal - Construction Review",
+        "link": "https://news.google.com/rss/articles/CBMimgFBVV95cUxOZUx4SVhUMEFiUkZqc210cTE3cFh5YldJOVdYWUJvYTFscEhaczhHeHNzX0gwcXhqX0xYWWJFc2RDMGN6WU1uWkN6Mm5YU0lHLW5MNmlyUVZCeHRHYXZaUHN6WjZiWkFPRE4wZ2JGZ3FZNGFXSU9PdWw3U1ZKb0FiX3VnWTJvaVJtVlk0WU81T3RHRW9BbWdJNm1n?oc=5",
+        "pubDate": "2026-12-08T05:21:38+00:00",
+        "source": "Construction Review"
+      },
+      {
+        "title": "Santos takeover talk heats up after MidOcean share raid - SMH.com.au",
+        "link": "https://news.google.com/rss/articles/CBMiugFBVV95cUxPd3VINENhaHdQRXl0Q3A0d3BjN3kxdnp2SmFrLVBuc2hBcmU0X1lpZ01jWEZaNnZOX1ZiVHVRUS16eHJ1aGhtX3dodmtFZWxWNzg5cUVOWXk1SUw0S21VMkhxdFZqcFFJdHF0Q2NzWEY4Q0NxNjBCaUF0X3NZOTRFeWI0VmZQOENrYy00SkV3VmNZcXFGSEQtQy0yUWNGNmJZMUlaLUoxZDRoMGgyUWtNclVVLWc5U2xFWXc?oc=5",
+        "pubDate": "2026-12-08T04:16:55+00:00",
+        "source": "SMH.com.au"
+      },
+      {
+        "title": "Ovintiv buying CSV Midstream Solutions in deal valued at $1.7 billion - EnergyNow",
+        "link": "https://news.google.com/rss/articles/CBMinwFBVV95cUxQSDU1bmh5cTNLZFhaM085Skt3Z2Vud1BqR0N6d2FDLTNlRnJFSHo5S3ZtMnFicUdXS1h1VVVmN0gzb0ZZUFlKT0hlRFFXakRtdmlnVHRlc3U0Nm0yTGhBVS13Qm5hcm9NakNaaUxFOGhkSTA0Umk2c00zVWFoNUM2ZkhRd1dCOWQ5TVdJQ24wbjlpQzVEZjVhaWw2TFZ5NzA?oc=5",
+        "pubDate": "2026-12-08T03:25:46+00:00",
+        "source": "EnergyNow"
       },
       {
         "title": "Anadarko Midstream M&A Surges as Howard Energy Closes Iron Horse Asset Buy for $1.54B - Hart Energy",
         "link": "https://news.google.com/rss/articles/CBMimgFBVV95cUxQeFI5NlJnZWEzeUhYMFhGQnVVZWo0R2lmdDVPR2RzMTZmUTJyR05Tdk1QZGIydld0RElKcUNaSWx1YWs4dndrVXRxQXpMZ19QTHNFbE1yOWxXcmFlRUJhYXFKdHBfeFJrWHN2RkE4bkg0dk9lMjZNVkM2WGVGc2ZPMjh1c0JmeUlYcWVIUVdXc0JyTGd3VW9lSVNn?oc=5",
-        "pubDate": "2026-12-07T23:37:58+00:00",
+        "pubDate": "2026-12-08T00:11:44+00:00",
         "source": "Hart Energy"
       },
       {
@@ -28,45 +64,9 @@
         "link": "https://news.google.com/rss/articles/CBMi8gFBVV95cUxOTlFSTnoyamZxR0kxSTRZZ1lxU0ltTEI5bnFkeE16aTJUSHgycnVNVnB2UFMxakpUV3ZxNGk0UTh6VDg4d20zbWtsTExHTGdHQWc5U1ZST2dwSUl2aXpNME1UbUtMQ0RtZGFHN3dTSWRCaWVzSnZFSVc1N241N2hfLVF4VnNqejk5emNzVW1aNjJDTFJQU0tCcE0tN1FLWTNmdlVnTTZDMUgyOExCY3ozd0hJS0QzTllrTG1INUo2cGM2eVlKSm0ydk02Vms0S2xXeDBwTGtGVGI4YkU3YXFlNEdTb2Z2bUpUejVfcmVrcjJ3UdIB9wFBVV95cUxQRVlHb1lLTG1TSUZGWjJOb1M0T19BMk1wSGI3TlltblowNU9LRVIwbHdHZDR4UWlZZ1F6YjZraDVxRmR1WjFVX0NIenNDYktob3Vud05sT0VCcUZWdjNsSFNORDZMQTB5dHVhZHJXWmVkbmNLR1RTOGFmQmVOSVd4WjZlTW11N0ViMC1IZmpQQ1oxc3lJT2RYU19hTllUa2IxUHhJLWNnUlI1MTlKQ3hpRUd3eUdhakkyd3U0ZktVbEgxVDBiSWZ5eFVQZUFxQWQ3aHNFZ3F1b3MzZ0hFaHVKRmhBUldtZlhfMkM4YmVVWVpXSl9neURz?oc=5",
         "pubDate": "2026-12-07T21:51:55+00:00",
         "source": "BOE Report"
-      },
-      {
-        "title": "XRG to Step Up Global Gas Acquisition Push - Energy Intelligence",
-        "link": "https://news.google.com/rss/articles/CBMickFVX3lxTFBhU0lmUWJwc3JtYkxFaV9MYUtqSmlfcGpYdFlXak54MWl0MmpmSmc0SFF2UzZXcE9LQXltZ2pqQmoxN2RJYnZjOGQ0YWxfLVZwTHNTNkRWOVdmNW1FVUNfMFZ2Z3prYkxvcUNfNTBxZS02dw?oc=5",
-        "pubDate": "2026-12-07T21:12:37+00:00",
-        "source": "Energy Intelligence"
-      },
-      {
-        "title": "Latham Advises Sole Financing Source Supporting BKV’s US$2 Billion Acquisition of Eagle Ford Upstream Assets - Latham & Watkins LLP",
-        "link": "https://news.google.com/rss/articles/CBMixwFBVV95cUxOdHZaLUh2dzZYOWg5ODdiZXlxeHNFZkczMDNRQU40TFdsNU5qUm9sR1VVd1B0RTRTOE9kWnh6Mmh0alpjc01UakJqR0dtS081UGQ1T1ZkNXJLN04yZkRmdG5xdWduMHB2ZGk0d21OWHZPQmVYeUs2RnB3dGl2cWVBSF9NY1VVZXBxOGxkWktFdTc4S3hacEl4T1RnbHUtYjhBbm41b2VXUVdHQWs4MFcybl9MVG52elFNZU5fQ0JvcHY3VUkxR1E0?oc=5",
-        "pubDate": "2026-12-07T19:31:17+00:00",
-        "source": "Latham & Watkins LLP"
-      },
-      {
-        "title": "MDA Space Investors Focus on Pipeline Conversion Following Blue Canyon Acquisition, RBC Says - marketscreener.com",
-        "link": "https://news.google.com/rss/articles/CBMi3AFBVV95cUxPZUtsVEp3dDBBc0lQbEh6UHRoVTlvMkJibXl3dUtsTV9ZVkxQYXUzYl9kaFJOU2hCejJnR1FhaUk2bkFocGRvNk5LZ1NlX05wMEJVbEZYWmljRTltNkxKNDQ3UVA5TXVMZ0U2dkNSd0RWbDVDYm1FZHo1NnJZR2h3MEp6N2dqU2l4TEFrVUQycWZHSnU2WmR2OWVYYUswLWpTVzRWcGExX3N5ZmFRSWNWMzhqZEk3QnBoZEN3WHM4T3ZFRVRPQ191anBmUC0wbkduN2Zob1dJNG1iM3Ft?oc=5",
-        "pubDate": "2026-12-07T16:30:14+00:00",
-        "source": "marketscreener.com"
-      },
-      {
-        "title": "Ovintiv strikes $1.2 billion deal for CSV Midstream assets - Reuters",
-        "link": "https://news.google.com/rss/articles/CBMinwFBVV95cUxQd2FxLU9CbGMwdTNReUhnLTZaaVZ2cXdxMTFJT3pKejBPc2QyLU5lLUZ4N3FkLUVpekxjZ0Z4Q2VpcXBvZXUwMEQyY0JoRWNEbVhiRHB6OG5mazdMTjg0TExYYndiWmhnSEVMSjJDejdhUVlqSklVOFA2bm9HS0FwNHVPWDcxaC1tMnJzOUZnWWJCTndqMzM1aERVNFJTUmc?oc=5",
-        "pubDate": "2026-12-07T15:24:06+00:00",
-        "source": "Reuters"
-      },
-      {
-        "title": "Saturn Oil and Gas Shares Jump 7.65% to CAD 7.88 as Viking Acquisition Puts Growth and Leverage in Focus - kalkine.ca",
-        "link": "https://news.google.com/rss/articles/CBMi1AFBVV95cUxNRmN5YTR0REItSUxBckh0dW1nOW5ZWnBVd1FHSUNIZW10RWhGNW05Vk1Td05PSmtpVmlmWHBUYm1WQ0dRTGMwRWE5MzNERW9xdDB4UXItRURMQXVXMnZZYjd1SUU1Tl9wa2R4dzUtYi1iWTVkREJTeDBxbnhvSVA3LXBiV2tOVjVYMWQ1dFFlZUNSWHNMaXVNQldDX0plbGN3ZG5wOEs2eGtrSDdrTk1LTmVZMC01V2FJeXlEazFQU2tyRW1nRUE5aGp1ZDBjcGVhdVJjcg?oc=5",
-        "pubDate": "2026-12-07T14:49:00+00:00",
-        "source": "kalkine.ca"
-      },
-      {
-        "title": "Ovintiv to acquire CSV Midstream in $1.2-billion all-cash deal - World Oil",
-        "link": "https://news.google.com/rss/articles/CBMinwFBVV95cUxNcWlNLTJDWmw4VEpsZzVtZUlzcHQyOFZRcDVIMXJWS3dpZkl1Vk9LaHJWSm1uVnlfenJUbTN5TzhuSlBSaDg3bXdkNGtJNnRHaklQcEJHeDV5OURpTHM1NU9oVmMwQTRUQWRpRHdPNWhEZlgzRDVNWUVEamdjZE9iVFlocUpkSXlXZWNuMVZUaWJBVHM5eHdnVmhYVXdhVE0?oc=5",
-        "pubDate": "2026-12-07T14:39:08+00:00",
-        "source": "World Oil"
       }
     ],
-    "checked": "2026-12-08T01:59:48.228821+00:00"
+    "checked": "2026-12-08T13:13:57.428418+00:00"
   },
   "oil": {
     "date": "2026-12-01",
