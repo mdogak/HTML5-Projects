@@ -1,27 +1,39 @@
 {
   "company": {
     "articles": [],
-    "checked": "2026-12-08T13:13:57.428418+00:00"
+    "checked": "2026-12-09T00:07:47.834430+00:00"
   },
   "industry": {
     "articles": [
       {
-        "title": "BKV Withdraws $475 Million Share Offering After $2 Billion Texas Oil and Gas Deal - Finance Monthly",
-        "link": "https://news.google.com/rss/articles/CBMiekFVX3lxTFBJalRBTk9yR215S1JUbGtMU0ZITlRoWXhFa2VLeVAtUk5VQk1LSHdTaE84YkNUYnRtZC1PUlR0eU52TXRHcjdBQkdEZnBNQWIzb1BBdXIyVVptUHhTV0tGaWV3RElSTTBsNy00WlNlNDZaRDhyekdmWVB3?oc=5",
-        "pubDate": "2026-12-08T10:34:18+00:00",
-        "source": "Finance Monthly"
+        "title": "Ovintiv: Midstream Acquisition Makes Strategic Sense - Morningstar",
+        "link": "https://news.google.com/rss/articles/CBMivwFBVV95cUxOaGRyUDJIcDl4TFd1Uzd0TnFhYnhJR0RmUXlhbENLWS1rbV81SE91V1dhMXl6OGlGdENINml2VXZMZGhKWjJUV3FlM0RDaEN1Y2h3UWFLdnM3cnM0djlTVUQ0SnV1VkJURjlzYWtpeEZvQjNubEcxWjcza21GMkt6QnJuMkIwVXphbHQ1cFB1X1ZLN1BGUUVvS3llQnBGTFQ4SElZRWtHUWQyRXdsTGhCM3NtTkxfcG1kallMQmVCcw?oc=5",
+        "pubDate": "2026-12-08T21:37:47+00:00",
+        "source": "Morningstar"
+      },
+      {
+        "title": "Ovintiv to Acquire CSV Midstream: What's in Store for Investors? - The Globe and Mail",
+        "link": "https://news.google.com/rss/articles/CBMi3gFBVV95cUxOcjhsT2ZRY05TYTJ6c290RldTSlRaVlMxUndmcDZrZzY3VEpXZ24xY0RfRURZbmpsRVhRV1NHaHdaTHFTcDZrRVpUVnJ4U3pVRFRkdEhfZDBtMzN6SWlGVDNVWnhnVndFbkY3ZWFEQmJIWnBZNnNqeFV0ODR5OUhKMFM3Nm5iaWRucWh6RmhWVEEyWHF2REtNQm5pVHl6a1ZLLWJ3RThWNXAzc1F2NzVPMWNqaGZ0UmtpZm4zMlRBT1h5WEI3Ykp1S0htcUU0SFk1eDZlRDFHalBpdkNJQ1E?oc=5",
+        "pubDate": "2026-12-08T19:03:06+00:00",
+        "source": "The Globe and Mail"
+      },
+      {
+        "title": "M&A: Williams Agrees to Buy Momentum Midstream for $5.5 Billion - EnergyNow.com",
+        "link": "https://news.google.com/rss/articles/CBMikgFBVV95cUxNaHh5Rkhxdmw3U0lqSFJyQll3NTRmR1gzR2J6M2pxeHhCckRCOWlsdWdHRHdCRDlUZHk2bURFb3RiVXhWOVF0el93andESkVKUkVfZ2V4SUE2QXg0bVdOakxsWWJPRVY3Vkc3dnlzT0FHWGdBaVVrVmJ4VEdFWWFTNXpZb0xVQVhicVl6ZnY4LXRHZw?oc=5",
+        "pubDate": "2026-12-08T15:55:41+00:00",
+        "source": "EnergyNow.com"
+      },
+      {
+        "title": "Ovintiv will acquire CSV Midstream Solutions for $1.2 billion - Inspenet",
+        "link": "https://news.google.com/rss/articles/CBMieEFVX3lxTE5CaXVXSzMtQUpnSlduaENPYTNnOGFKSE0wYW9ReVRiWGdUVThRbjVvY1ZmT1FfMm11cWJZaFRoRzZpclFiTHNyREx0ZWxnRHlSWWtqRG1FSTNIYnNHaHA3NTJ1a3ZCRnN5cE4yRG1NcG9kSDNLTlJKcQ?oc=5",
+        "pubDate": "2026-12-08T15:24:12+00:00",
+        "source": "Inspenet"
       },
       {
         "title": "$13.3B Kinetik Acquisition Makes Targa a Midstream Monster in the Delaware - East Daley",
         "link": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxOdzlvVDZteW51NzJDenhjVlV0SmV2Q013bWpLUDBjM1pOdVFQd2YwYmoyWEZBQ3JablpHWVBmZW1DZDRUT3ViQk5yOS1FUG9lMVo4aV9oUkJHMVZQM0l1Nm5TMEVURm1kYmk1dFV3X0ljNFprZGRpYnZyWU91S05lRjhWOGhWN1RiY3RndUw5NEw0YndNai1MbVY1MmZVR25vVl9ydjJhRXZnUQ?oc=5",
         "pubDate": "2026-12-08T09:00:04+00:00",
         "source": "East Daley"
-      },
-      {
-        "title": "Australia's Northern Star rebuffs Gold Fields' sweetened $25.9 billion takeover bid - Reuters",
-        "link": "https://news.google.com/rss/articles/CBMizAFBVV95cUxPWDNYTHNpcThveUpzSHBfQkhCUnBwS2t0STFhN0hmNDJpQ3VMc2JRaHAzRHpWVUdpUG15eTg3Ujh5SWF0WjlBR1d0cHFrWVZsSzRpSkM0RFJRRXdOZWJhSHpORFFXTkwyZTEwS2ZVQVo1QnlZWU9RSXVSVE1SQkduOXpoakNmNnhKUGxJTVdIa1M0SVhPUVFEZzN5Rm5aZ2xJRGY3c1JpQ0czM0FQTkhZVXhlTC1uR2JDREE1ckY5RU5hODduTkZqc2N4ZlE?oc=5",
-        "pubDate": "2026-12-08T07:20:12+00:00",
-        "source": "Reuters"
       },
       {
         "title": "Ovintiv to Acquire CSV Midstream in $1.2 Billion Deal, Boosting Montney Operations - ChemAnalyst",
@@ -34,18 +46,6 @@
         "link": "https://news.google.com/rss/articles/CBMimgFBVV95cUxOZUx4SVhUMEFiUkZqc210cTE3cFh5YldJOVdYWUJvYTFscEhaczhHeHNzX0gwcXhqX0xYWWJFc2RDMGN6WU1uWkN6Mm5YU0lHLW5MNmlyUVZCeHRHYXZaUHN6WjZiWkFPRE4wZ2JGZ3FZNGFXSU9PdWw3U1ZKb0FiX3VnWTJvaVJtVlk0WU81T3RHRW9BbWdJNm1n?oc=5",
         "pubDate": "2026-12-08T05:21:38+00:00",
         "source": "Construction Review"
-      },
-      {
-        "title": "Santos takeover talk heats up after MidOcean share raid - SMH.com.au",
-        "link": "https://news.google.com/rss/articles/CBMiugFBVV95cUxPd3VINENhaHdQRXl0Q3A0d3BjN3kxdnp2SmFrLVBuc2hBcmU0X1lpZ01jWEZaNnZOX1ZiVHVRUS16eHJ1aGhtX3dodmtFZWxWNzg5cUVOWXk1SUw0S21VMkhxdFZqcFFJdHF0Q2NzWEY4Q0NxNjBCaUF0X3NZOTRFeWI0VmZQOENrYy00SkV3VmNZcXFGSEQtQy0yUWNGNmJZMUlaLUoxZDRoMGgyUWtNclVVLWc5U2xFWXc?oc=5",
-        "pubDate": "2026-12-08T04:16:55+00:00",
-        "source": "SMH.com.au"
-      },
-      {
-        "title": "Ovintiv buying CSV Midstream Solutions in deal valued at $1.7 billion - EnergyNow",
-        "link": "https://news.google.com/rss/articles/CBMinwFBVV95cUxQSDU1bmh5cTNLZFhaM085Skt3Z2Vud1BqR0N6d2FDLTNlRnJFSHo5S3ZtMnFicUdXS1h1VVVmN0gzb0ZZUFlKT0hlRFFXakRtdmlnVHRlc3U0Nm0yTGhBVS13Qm5hcm9NakNaaUxFOGhkSTA0Umk2c00zVWFoNUM2ZkhRd1dCOWQ5TVdJQ24wbjlpQzVEZjVhaWw2TFZ5NzA?oc=5",
-        "pubDate": "2026-12-08T03:25:46+00:00",
-        "source": "EnergyNow"
       },
       {
         "title": "Anadarko Midstream M&A Surges as Howard Energy Closes Iron Horse Asset Buy for $1.54B - Hart Energy",
@@ -66,7 +66,7 @@
         "source": "BOE Report"
       }
     ],
-    "checked": "2026-12-08T13:13:57.428418+00:00"
+    "checked": "2026-12-09T00:07:47.834430+00:00"
   },
   "oil": {
     "date": "2026-12-01",
