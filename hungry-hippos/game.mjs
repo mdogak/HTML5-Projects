@@ -1,5 +1,5 @@
-import { recordScore, showLeaderboard } from './leaderboard.mjs';
-import {prepareRecording, startRecording, stopRecording} from './recording.mjs';
+import { recordScore, showLeaderboard } from './leaderboard.mjs?v=20261210';
+import {prepareRecording, startRecording, stopRecording} from './recording.mjs?v=20261210';
 
 import {jawPose, drawHippo, paintPond} from './avatar.mjs';
 import {biteBonus,mouthPoint,caught} from './physics.mjs';
