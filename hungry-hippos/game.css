@@ -19,7 +19,7 @@ header button{background:none;border:1px solid #728a7b;border-radius:5px;color:i
 .save-video{display:inline-block;padding:9px 12px;border-radius:7px;background:#ffce78;color:#203b32;font:700 14px system-ui;text-decoration:none;white-space:nowrap;cursor:pointer}
 #record-status{font:12px system-ui;letter-spacing:0;max-width:160px}
 .bottom{flex-wrap:wrap}
-#selfie-preview{position:static;width:100%;height:auto;max-height:180px;object-fit:contain;transform:none;background:#16352f}
+#selfie-preview{opacity:1;position:static;width:100%;height:auto;max-height:180px;object-fit:contain;transform:none;background:#16352f}
 .immersive #selfie-preview{display:none}
 .score-dialog .save-video{margin-top:12px}
 #cover{overflow:auto}
