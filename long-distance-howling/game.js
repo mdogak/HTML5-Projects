@@ -19,12 +19,14 @@ function paint(open){if(!artReady)return;const w=canvas.width,h=canvas.height;br
 pup.onload=()=>{canvas.width=pup.naturalWidth;canvas.height=pup.naturalHeight;artReady=true;paint(0)};
 function stopSounds(){for(let src of playing){try{src.stop()}catch{}}playing.clear();liveCall=null}
 function sound(duration,pitch=1,volume=.8){if(!recording||!ctx)return;let s=ctx.createBufferSource(),g=ctx.createGain(),t=ctx.currentTime;s.buffer=recording;s.playbackRate.value=pitch;g.gain.setValueAtTime(.001,t);g.gain.exponentialRampToValueAtTime(volume,t+.04);g.gain.setValueAtTime(volume,t+Math.max(.05,duration-.1));g.gain.exponentialRampToValueAtTime(.001,t+duration);s.connect(g).connect(ctx.destination);playing.add(s);s.onended=()=>{playing.delete(s);s.disconnect();g.disconnect()};s.start(t,0);s.stop(t+duration);return s}
-let movie=null,savedFile=null,movieURL='';
-let firstHowlTime,finishingMovie=null;
-function showMovie(file){
- if(movieURL)URL.revokeObjectURL(movieURL);
- savedFile=file;movieURL=URL.createObjectURL(file);
- el('saveMovie').hidden=el('homeSaveMovie').hidden=false;
+let movie=null,savedFile=null,currentFile=null;
+let finishingMovie=null;
+function showMovie(file,current=true){
+ savedFile=file;
+ if(current)currentFile=file;
+ el('saveMovie').hidden=!currentFile;
+ el('homeSaveMovie').hidden=false;
+ el('homeSaveMovie').textContent='Save video · '+new Date(file.lastModified).toLocaleString();
 }
 const videoStore=new Promise((resolve,reject)=>{
  const request=indexedDB.open('wolf-howls',1);
@@ -39,7 +41,7 @@ async function retainMovie(file){
 async function restoreMovie(){
  try{const db=await videoStore;const req=db.transaction('recordings').objectStore('recordings').get('latest');
  const file=await new Promise((resolve,reject)=>{req.onsuccess=()=>resolve(req.result);req.onerror=()=>reject(req.error)});
- if(file&&!savedFile)showMovie(file);
+ if(file&&!savedFile)showMovie(file,false);
  }catch{}
 }
 restoreMovie();
@@ -53,7 +55,7 @@ function discardMovie(){
  if(movie){movie.onstop=null;if(movie.state!=='inactive')movie.stop();movie=null}
  movieStatus('');
 }
-function usableTrack(t){return t.readyState==='live'&&t.enabled&&!t.muted}
+function usableTrack(t){return t.readyState==='live'&&t.enabled}
 function prepareMovie(){
  if(!el('film').checked)return;
  const capture=streams.find(s=>s.getVideoTracks().some(usableTrack)&&s.getAudioTracks().some(usableTrack));
@@ -61,35 +63,50 @@ function prepareMovie(){
  try{
   const type=['video/mp4;codecs=avc1.42E01E,mp4a.40.2','video/webm;codecs=vp8,opus','video/mp4','video/webm'].find(t=>MediaRecorder.isTypeSupported(t));
   const rec=new MediaRecorder(capture,type?{mimeType:type}:undefined),chunks=[];
+  let stopped;
+  rec.finished=new Promise(resolve=>{stopped=resolve});
+  rec.started=false;
   movie=rec;rec.ondataavailable=e=>{if(e.data.size)chunks.push(e.data)};
   rec.onerror=()=>movieStatus('Selfie recording interrupted.');
-  rec.onstop=()=>{if(movie!==rec)return;
+  rec.onstop=()=>{try{if(movie!==rec)return;
    const blob=new Blob(chunks,{type:rec.mimeType||chunks[0]?.type||'video/mp4'});
-   if(!blob.size){movieStatus('No video was captured.');return}
-   savedFile=new File([blob],'My-wolf-howls_'+movieTimestamp(firstHowlTime)+'.'+(blob.type.includes('webm')?'webm':'mp4'),{type:blob.type});
-   showMovie(savedFile);movieStatus('Your howl video is ready.');retainMovie(savedFile);
-  };
+   if(!blob.size){movieStatus('No video was captured for this game. Please allow camera and microphone access and try again.');return}
+   savedFile=new File([blob],'My-wolf-howls_'+movieTimestamp(rec.startedAt)+'.'+(blob.type.includes('webm')?'webm':'mp4'),{type:blob.type});
+   showMovie(savedFile);movieStatus('Your new howl video is ready.');retainMovie(savedFile);
+  }finally{stopped()}};
   movieStatus('Selfie video + microphone ready');
  }catch{movieStatus('Selfie recording unavailable in this browser.')}
 }
-function recordHowl(){if(!movie)return;if(!movie.stream.getAudioTracks().some(usableTrack)){movieStatus('Microphone interrupted. Check your microphone before recording.');return}try{if(movie.state==='inactive'){movie.start();firstHowlTime=new Date()}else if(movie.state==='paused')movie.resume();movieStatus('● Recording your howl')}catch{movieStatus('Could not start selfie recording.')}}
+function recordHowl(){
+ if(!movie)return;
+ if(!movie.stream.getAudioTracks().some(usableTrack)){movieStatus('Microphone interrupted. Check your microphone before recording.');return}
+ try{
+  if(!movie.started){movie.startedAt=new Date();movie.start(1000);movie.started=true}
+  else if(movie.state==='paused')movie.resume();
+  else if(movie.state==='inactive'){movieStatus('Recording stopped. Save the captured video, then restart to record again.');return}
+  movieStatus('● Recording your howl')
+ }catch{movieStatus('Could not start selfie recording. Please restart and allow camera and microphone access.')}
+}
 function pauseMovie(){if(movie?.state==='recording'){movie.pause();movieStatus('Selfie recording paused')}}
 function releaseDevices(){streams.forEach(s=>s.getTracks().forEach(t=>t.stop()));streams=[];el('cam').srcObject=null;analyser=null;micSource?.disconnect();micSource=null}
 function finishMovie(){
  if(finishingMovie)return finishingMovie;
- if(!movie||movie.state==='inactive'){releaseDevices();return Promise.resolve()}
- movieStatus('Preparing your video…');
- finishingMovie=new Promise(resolve=>{
-  movie.addEventListener('stop',()=>{releaseDevices();finishingMovie=null;resolve()},{once:true});
-  movie.stop();
- });
+ const rec=movie;
+ if(!rec||!rec.started){releaseDevices();return Promise.resolve()}
+ if(rec.state!=='inactive'){movieStatus('Preparing your video…');rec.stop()}
+ // An inactive recorder may still have final data and its stop event queued.
+ finishingMovie=rec.finished.then(()=>{releaseDevices();finishingMovie=null});
  return finishingMovie;
 }
-el('saveMovie').onclick=el('homeSaveMovie').onclick=async()=>{
- if(!savedFile)return;
- try{if(navigator.canShare?.({files:[savedFile]})){await navigator.share({files:[savedFile]});return}}catch(e){if(e.name==='AbortError')return}
- const link=document.createElement('a');link.href=movieURL;link.download=savedFile.name;document.body.append(link);link.click();link.remove();
-};
+async function saveMovieFile(file){
+ if(!file)return;
+ try{if(navigator.canShare?.({files:[file]})){await navigator.share({files:[file]});return}}catch(e){if(e.name==='AbortError')return}
+ const url=URL.createObjectURL(file),link=document.createElement('a');
+ link.href=url;link.download=file.name;document.body.append(link);link.click();link.remove();
+ setTimeout(()=>URL.revokeObjectURL(url),60000);
+}
+el('saveMovie').onclick=()=>saveMovieFile(currentFile);
+el('homeSaveMovie').onclick=()=>saveMovieFile(savedFile);
 function cleanup(){discardMovie();session++;version++;stopSounds();streams.forEach(s=>s.getTracks().forEach(t=>t.stop()));streams=[];micSource?.disconnect();micSource=null;analyser=null;el('cam').srcObject=null;held=voiceOpen=false;mouth=0;seen=-Infinity;lastVideo=-1}
 async function home(){const request=++session;version++;phase='saving';await finishMovie();if(request!==session)return;cleanup();phase='home';canvas.hidden=true;joined.clear();art.hidden=false;el('intro').hidden=false;el('play').hidden=el('top').hidden=true}
 function buttons(next='',repeat=false,hold=false){el('next').hidden=!next;el('next').textContent=next;el('repeat').hidden=!repeat;el('hold').hidden=!hold}
@@ -98,7 +115,7 @@ function badge(){el('tracking').textContent=mode==='touch'?'Touch':mode==='quiet
 async function stream(constraints,token){const s=await navigator.mediaDevices.getUserMedia(constraints);if(token!==session){s.getTracks().forEach(t=>t.stop());throw Error('cancelled')}streams.push(s);return s}
 async function camera(token,s){const v=el('cam');v.srcObject=s;await v.play();if(!modelPromise)modelPromise=(async()=>{const root='https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.22-rc.20250304',lib=await import(root+'/vision_bundle.mjs'),files=await lib.FilesetResolver.forVisionTasks(root+'/wasm');return lib.FaceLandmarker.createFromOptions(files,{baseOptions:{modelAssetPath:'https://storage.googleapis.com/mediapipe-models/face_landmarker/face_landmarker/float16/1/face_landmarker.task'},numFaces:1,runningMode:'VIDEO'})})().catch(e=>{modelPromise=null;throw e});model=await modelPromise}
 function mic(s){micSource=ctx.createMediaStreamSource(s);analyser=ctx.createAnalyser();analyser.fftSize=1024;wave=new Float32Array(1024);micSource.connect(analyser)}
-async function start(choice){const request=++session;version++;phase='saving';await finishMovie();if(request!==session)return;cleanup();let token=session;mode=choice;phase='setup';round=points=0;noise=.0015;el('intro').hidden=true;art.hidden=true;canvas.hidden=false;el('play').hidden=el('top').hidden=false;el('pack').replaceChildren();joined.clear();paint(0);el('beats').replaceChildren();el('location').textContent='High country';el('wolf').textContent='The pack';text('Entering the valley','Allow camera access for the puppy’s muzzle. Mic mode also listens for your howl.');buttons();badge();
+async function start(choice){const request=++session;version++;phase='saving';await finishMovie();if(request!==session)return;cleanup();currentFile=null;el('saveMovie').hidden=true;let token=session;mode=choice;phase='setup';round=points=0;noise=.0015;el('intro').hidden=true;art.hidden=true;canvas.hidden=false;el('play').hidden=el('top').hidden=false;el('pack').replaceChildren();joined.clear();paint(0);el('beats').replaceChildren();el('location').textContent='High country';el('wolf').textContent='The pack';text('Entering the valley','Allow camera access for the puppy’s muzzle. Mic mode also listens for your howl.');buttons();badge();
 try{ctx??=new (window.AudioContext||window.webkitAudioContext)();await ctx.resume();bufferPromise??=fetch('yellowstone.mp3').then(r=>r.arrayBuffer()).then(b=>ctx.decodeAudioData(b)).catch(e=>{bufferPromise=null;throw e});recording=await bufferPromise}catch{if(token===session){text('Audio unavailable','Return home and try again to load the recorded wolf calls.')}return}
 if(token!==session)return;
 const filming=el('film').checked,video={facingMode:'user',width:{ideal:720}},audio={echoCancellation:true,noiseSuppression:false,autoGainControl:true};
