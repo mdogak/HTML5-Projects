@@ -1,15 +1,57 @@
 {
   "company": {
     "articles": [],
-    "checked": "2026-12-09T11:22:45.904842+00:00"
+    "checked": "2026-12-10T01:46:09.225098+00:00"
   },
   "industry": {
     "articles": [
       {
+        "title": "Bristol Myers Squibb nears Halia acquisition in blood cancer pipeline push - Traders Union",
+        "link": "https://news.google.com/rss/articles/CBMilwFBVV95cUxNLWJUSmZWLXBsZWFqbUJvLVZEMDhBV2ZfM2ZSUENPY3k3VFJhYVQzS1o1SEZERVhaSFBfS0hzU2VHcDhrZ2ZIcWtGMTJsSElNWEVqUERxajNyY3MtenJ3TGJMMHNiWWx1M0YwdTZ3aTdUaDNOTFdOSjJGYm1TRWlkWDM5Q091ZmZ6emhpUEFRbGlJMHhkSmRB?oc=5",
+        "pubDate": "2026-12-10T01:24:30+00:00",
+        "source": "Traders Union"
+      },
+      {
+        "title": "EQT stock: Range merger filing highlights LNG and pipeline plans - ad-hoc-news.de",
+        "link": "https://news.google.com/rss/articles/CBMivwFBVV95cUxNUUtEWW9YaFM5TkNGRF9CY0VXcWFWWTNRUkFWT3gxVGowNnVDaFh6YmpyQWtMRVI4MHhUWmRpay1jcUNZSzlSbGpHYVZTSlZaaEVTVDF5dU9tT3pWSHVhemF5VV9MZ2F1ZkxsOHBlbWZwX2lPUjhNa1dZS2EtRGpwNFRKbFg4aFN4aHpPdm5YTTJmTmVnWTlXaXczdzhLMXNlbXJobDd2bGJIa0hjajM1aF9oNWJIZUNBb1lhUlFORQ?oc=5",
+        "pubDate": "2026-12-10T01:07:42+00:00",
+        "source": "ad-hoc-news.de"
+      },
+      {
+        "title": "Valero Completes Houston Refinery Deal: What Does It Mean for Growth? - The Globe and Mail",
+        "link": "https://news.google.com/rss/articles/CBMi5gFBVV95cUxNMkQ3RVp3MFJDMUFLb0N6UWJzbUp0aWtiYTlpT0RydGpZeGJwX3dHcDhxVXAzQjBVY2ZXVm5OY3ZldGNKclZhU2cwdUhvdWNZX0FhZWJ3by0xTGEwS3ZRcWI4WEdWaUhyekY3b1Vmalp6RU1MdVFvNHRDNVRlSVBGMVEtWkE3bG9tNnNmNkFYN2VUcDVlY01mX3d5RGIzbExfblRIelNQbnU1ZE1SWXJxT1hMTEVSTHN5RXpjaEtRZ1ZScE9YSHlrNW1BVmZ5bGFjdWYtbExNWVp2RjNVb1Y4Z09kMDJaUQ?oc=5",
+        "pubDate": "2026-12-09T23:02:13+00:00",
+        "source": "The Globe and Mail"
+      },
+      {
+        "title": "Year in Review: Western Midstream's $1.6B Brazos Delaware acquisition was a Deal of the Week - The Business Journals",
+        "link": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxNVFhQUDFsNnRxOE1sVGJCTURhMU4zODFwMGpiRUdXOE5KdEdGMlhJdi1HQUZUVUtVc21WUHg1U3p6ZDQ4MC1zbm9GNUZKbUZnNGM4Y3cxV1duTlI0S253Qk5uYU1keDBKTzM3OHJ1REo2VlZEczRfLXFuc3VLV1lTcUVaWlJVbmVYZXJ0UTFRQ2NOVHBkblBrRzRSdXNSTkRQSGtRZjFKQkZTVmc?oc=5",
+        "pubDate": "2026-12-09T17:00:00+00:00",
+        "source": "The Business Journals"
+      },
+      {
+        "title": "Valero Completes Houston Refinery Acquisition, Targets 2027 Restart - Rigzone",
+        "link": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxPZXFia3F2RzYzenAxOGdnc1FnbHhkNEtjeC1TWE45MUl0aGZsd2RYM1hMZXNTeWRPRzNqSkNNWU80TDZlTHh6d09mRkdhbExiM0ZHV0oyZUtQMExra0JhMXFmeUNrS1pmWDJEVEdIdXFYYXlKNWdYNnh5NG05eTRZSlBsWGNWS1dFbEVLUFJoZFl3SW90WlkwWnVoeFVFajNVWWVRamE0c0ZYNm9fSHZBLXJ2TTBXb2NhM21PMGg0Mmo?oc=5",
+        "pubDate": "2026-12-09T15:49:00+00:00",
+        "source": "Rigzone"
+      },
+      {
+        "title": "Sanofi Sets Strategy for Profitable Growth and Proposes Insmed Acquisition - Wisevoter",
+        "link": "https://news.google.com/rss/articles/CBMihgFBVV95cUxQVmxuWXplZU91ZXllSEZ6cFJNUy13cDdmWWJhbjdBQlZBcjZad1VGaTlvR25TdmlfaHl1UHFuXzZMWEllQ1hCaVJDZjlvMC1KYUo3S1NHcTcxdXFjbzh1Y1FJd3U3Mk9kOUFqbXNxdjNOUldFMmNoWktGYWZMN3lGb2F4Q2dDQQ?oc=5",
+        "pubDate": "2026-12-09T13:01:00+00:00",
+        "source": "Wisevoter"
+      },
+      {
         "title": "Valero completes acquisition of former LyondellBasell Houston refinery, targets 165,000-bpd restart by 2027 - Polymerupdate",
-        "link": "https://news.google.com/rss/articles/CBMibEFVX3lxTE5fUGU0elJaUlVhWWZLamNUVjJFQllPNTQzRXh5bk0zdE91MkwtQjdPNV9KSTRpY2NzTGFaWE54UG1RNzBPYU92OFU3dGhIRk1DcndGb0ZCcW4wQ1RTRk9ISEZSNXRVaVlXNEFJcA?oc=5",
+        "link": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE9ZVmNqREI3cHBKdlZnbl93N19aekF5WHdfSWFzODFkbDJyYmhCeEttc3pNLTlRRTZoNDFoYWtFTEVSaFQwYWpHbHNhMHpvRjhoTVc2U2dkS1ZJZ2NPU09B?oc=5",
         "pubDate": "2026-12-09T09:58:50+00:00",
         "source": "Polymerupdate"
+      },
+      {
+        "title": "Talawar Tx completes SPAC merger, raises $283.4 million for pipeline - scanx.trade",
+        "link": "https://news.google.com/rss/articles/CBMiswFBVV95cUxQZ0NwWENYeTlUV2xHMTBhU0FObUN1Q05CQXJoVnQ3emgxQXdMVHZBU3VhM0pvdXluVENKZzNvVGROZ1J4Ul9Cc1BZTXlCSGhsLUd2cHcxZmNsQWNtci1hYjNKMHVKT2U1OGp2YmtJRzkyTXZ1UUxiTGctSDlLS2Z5OS1QdFUyaFpEUWtuWkpTMUswbHhjUS1TeHNaRmhJUE84OVZaalRXZjNTUTJ6bXJCbmRPZw?oc=5",
+        "pubDate": "2026-12-09T09:47:42+00:00",
+        "source": "scanx.trade"
       },
       {
         "title": "M&A: Williams Agrees to Buy Momentum Midstream for $5.5 Billion - EnergyNow.com",
@@ -22,62 +64,20 @@
         "link": "https://news.google.com/rss/articles/CBMivwFBVV95cUxOaGRyUDJIcDl4TFd1Uzd0TnFhYnhJR0RmUXlhbENLWS1rbV81SE91V1dhMXl6OGlGdENINml2VXZMZGhKWjJUV3FlM0RDaEN1Y2h3UWFLdnM3cnM0djlTVUQ0SnV1VkJURjlzYWtpeEZvQjNubEcxWjcza21GMkt6QnJuMkIwVXphbHQ1cFB1X1ZLN1BGUUVvS3llQnBGTFQ4SElZRWtHUWQyRXdsTGhCM3NtTkxfcG1kallMQmVCcw?oc=5",
         "pubDate": "2026-12-08T21:37:47+00:00",
         "source": "Morningstar"
-      },
-      {
-        "title": "NextEra, Dominion address legacy nuclear costs in merger agreement - Oil & Gas 360",
-        "link": "https://news.google.com/rss/articles/CBMimwFBVV95cUxNZVlYUnI1WFVUYUdhd2ZvVThqdm8wdDNiRHN2NFhhQlM5QnpCV3R0QXR2dHRlVjZ0azVMNktBMEhrZGJfMFlJeWZyZWdhX1dTWndJMk5vLThFWVlnbFpqM0RUQml0TlR3TVZzazNrSGtzWURZbzRjZ0xTX1ZWTnFZQ0lLTTlWem40OWhRV0xGZXNhbmhrSjY0QXVpWQ?oc=5",
-        "pubDate": "2026-12-08T19:34:07+00:00",
-        "source": "Oil & Gas 360"
-      },
-      {
-        "title": "Ovintiv to Acquire CSV Midstream: What's in Store for Investors? - The Globe and Mail",
-        "link": "https://news.google.com/rss/articles/CBMi3gFBVV95cUxOcjhsT2ZRY05TYTJ6c290RldTSlRaVlMxUndmcDZrZzY3VEpXZ24xY0RfRURZbmpsRVhRV1NHaHdaTHFTcDZrRVpUVnJ4U3pVRFRkdEhfZDBtMzN6SWlGVDNVWnhnVndFbkY3ZWFEQmJIWnBZNnNqeFV0ODR5OUhKMFM3Nm5iaWRucWh6RmhWVEEyWHF2REtNQm5pVHl6a1ZLLWJ3RThWNXAzc1F2NzVPMWNqaGZ0UmtpZm4zMlRBT1h5WEI3Ykp1S0htcUU0SFk1eDZlRDFHalBpdkNJQ1E?oc=5",
-        "pubDate": "2026-12-08T19:03:06+00:00",
-        "source": "The Globe and Mail"
-      },
-      {
-        "title": "Ovintiv will acquire CSV Midstream Solutions for $1.2 billion - Inspenet",
-        "link": "https://news.google.com/rss/articles/CBMieEFVX3lxTE5CaXVXSzMtQUpnSlduaENPYTNnOGFKSE0wYW9ReVRiWGdUVThRbjVvY1ZmT1FfMm11cWJZaFRoRzZpclFiTHNyREx0ZWxnRHlSWWtqRG1FSTNIYnNHaHA3NTJ1a3ZCRnN5cE4yRG1NcG9kSDNLTlJKcQ?oc=5",
-        "pubDate": "2026-12-08T15:24:12+00:00",
-        "source": "Inspenet"
-      },
-      {
-        "title": "$13.3B Kinetik Acquisition Makes Targa a Midstream Monster in the Delaware - East Daley",
-        "link": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxOdzlvVDZteW51NzJDenhjVlV0SmV2Q013bWpLUDBjM1pOdVFQd2YwYmoyWEZBQ3JablpHWVBmZW1DZDRUT3ViQk5yOS1FUG9lMVo4aV9oUkJHMVZQM0l1Nm5TMEVURm1kYmk1dFV3X0ljNFprZGRpYnZyWU91S05lRjhWOGhWN1RiY3RndUw5NEw0YndNai1MbVY1MmZVR25vVl9ydjJhRXZnUQ?oc=5",
-        "pubDate": "2026-12-08T09:00:04+00:00",
-        "source": "East Daley"
-      },
-      {
-        "title": "Ovintiv to Acquire CSV Midstream in $1.2 Billion Deal, Boosting Montney Operations - ChemAnalyst",
-        "link": "https://news.google.com/rss/articles/CBMisAFBVV95cUxQckdVRllva2d4c0xuY0JRSkFmSkNkV2JGeXF4YmRPWGI2ZnhaRE83QjYyemQzTGpnVXlqaUE4bjlNbjJwNkFBTXVybmpSakxJUnkwblRnSWpfdzhsMW9Fcl83UmxsX2J5dGhTVWVaM01ua21YbE1MdVhzX1VuRG5xUXI4YVlZUENJVDliM0pZSEFraEltdjFRSWVyQ2d0SjI0bXdUbWwzRFg4eGl3OWZBUw?oc=5",
-        "pubDate": "2026-12-08T06:43:53+00:00",
-        "source": "ChemAnalyst"
-      },
-      {
-        "title": "CSV Midstream Acquisition: Ovintiv Agrees to US$1.2bn Deal - Construction Review",
-        "link": "https://news.google.com/rss/articles/CBMimgFBVV95cUxOZUx4SVhUMEFiUkZqc210cTE3cFh5YldJOVdYWUJvYTFscEhaczhHeHNzX0gwcXhqX0xYWWJFc2RDMGN6WU1uWkN6Mm5YU0lHLW5MNmlyUVZCeHRHYXZaUHN6WjZiWkFPRE4wZ2JGZ3FZNGFXSU9PdWw3U1ZKb0FiX3VnWTJvaVJtVlk0WU81T3RHRW9BbWdJNm1n?oc=5",
-        "pubDate": "2026-12-08T05:21:38+00:00",
-        "source": "Construction Review"
-      },
-      {
-        "title": "Santos takeover talk heats up after MidOcean share raid - SMH.com.au",
-        "link": "https://news.google.com/rss/articles/CBMiugFBVV95cUxPd3VINENhaHdQRXl0Q3A0d3BjN3kxdnp2SmFrLVBuc2hBcmU0X1lpZ01jWEZaNnZOX1ZiVHVRUS16eHJ1aGhtX3dodmtFZWxWNzg5cUVOWXk1SUw0S21VMkhxdFZqcFFJdHF0Q2NzWEY4Q0NxNjBCaUF0X3NZOTRFeWI0VmZQOENrYy00SkV3VmNZcXFGSEQtQy0yUWNGNmJZMUlaLUoxZDRoMGgyUWtNclVVLWc5U2xFWXc?oc=5",
-        "pubDate": "2026-12-08T04:16:55+00:00",
-        "source": "SMH.com.au"
       }
     ],
-    "checked": "2026-12-09T11:22:45.904842+00:00"
+    "checked": "2026-12-10T01:46:09.225098+00:00"
   },
   "oil": {
-    "date": "2026-12-01",
-    "price": 86.72,
-    "previous": 82.77,
+    "date": "2026-12-08",
+    "price": 84.21,
+    "previous": 83.58,
     "source": "EIA"
   },
   "gas": {
-    "date": "2026-12-01",
-    "price": 3.14,
-    "previous": 3.1,
+    "date": "2026-12-08",
+    "price": 3.09,
+    "previous": 2.54,
     "source": "EIA"
   }
 }
