@@ -20,6 +20,7 @@ const form = find('form');
 const input = find('input');
 const board = find('section');
 let pendingScore;
+let submissionId;
 let saving = false;
 let fetchNumber = 0;
 
@@ -31,7 +32,7 @@ export function showLeaderboard(message = '') {
   ++fetchNumber;
   form.hidden = true;
   board.hidden = false;
-  find('h2').textContent = 'Leaderboard';
+  find('h2').textContent = 'Top 100 scores';
   find('[data-result]').textContent = message;
   openDialog();
   find('[data-close]').focus();
@@ -45,16 +46,16 @@ async function refresh() {
   list.replaceChildren();
   status.textContent = 'Loading scores…';
   try {
-    const response = await fetch(endpoint);
+    const response = await fetch(endpoint, {cache:'no-store'});
     if (!response.ok) throw Error();
     const scores = await response.json();
     if (version !== fetchNumber) return;
-    list.replaceChildren(...scores.map(({nickname, best}) => {
+    list.replaceChildren(...scores.sort((a,b) => Number(b.best)-Number(a.best)).map(({nickname, best}) => {
       const item = document.createElement('li');
       item.textContent = nickname + ' · ' + best + ' points';
       return item;
     }));
-    status.textContent = scores.length ? '' : 'No scores posted yet.';
+    status.textContent = scores.length ? scores.length + ' saved scores · highest first' : 'No scores posted yet.';
   } catch {
     if (version === fetchNumber) status.textContent = 'Could not load scores. Tap Refresh to try again.';
   }
@@ -63,6 +64,7 @@ async function refresh() {
 export function recordScore(score) {
   ++fetchNumber;
   pendingScore = score;
+  submissionId = crypto.randomUUID();
   form.hidden = false;
   board.hidden = true;
   find('h2').textContent = 'Your score: ' + score;
@@ -96,7 +98,7 @@ form.onsubmit = async event => {
   error.textContent = 'Saving…';
   try {
     const response = await fetch(endpoint, {method:'POST', headers:{'Content-Type':'application/json'},
-      body:JSON.stringify({token, nickname:name, score:pendingScore}), signal:AbortSignal.timeout(15000)});
+      body:JSON.stringify({token, nickname:name, score:pendingScore, submissionId}), signal:AbortSignal.timeout(15000)});
     if (!response.ok) throw Error();
     const {best} = await response.json();
     Object.assign(player, {nickname:name, token, best});

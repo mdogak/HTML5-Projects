@@ -1,7 +1,9 @@
 import { recordScore, showLeaderboard } from './leaderboard.mjs';
+import {prepareRecording, startRecording, stopRecording} from './recording.mjs';
+
 import {jawPose, drawHippo, paintPond} from './avatar.mjs';
 import {biteBonus,mouthPoint,caught} from './physics.mjs';
-const $=s=>document.querySelector(s),video=$('video'),canvas=$('canvas'),ctx=canvas.getContext('2d'),start=$('#start'),badge=$('#state'),cover=$('#cover');
+const $=s=>document.querySelector(s),video=$('#pond video'),canvas=$('canvas'),ctx=canvas.getContext('2d'),start=$('#start'),badge=$('#state'),cover=$('#cover');
 const avatarMode=new URLSearchParams(location.search).get('view')!=='camera';
 document.body.classList.toggle('avatarMode',avatarMode);
 const switcher=$('#switch');
@@ -24,7 +26,7 @@ if(avatarMode){
 let payoutUntil=0;
 let model,stream,playing=false,session=0,raf,balls,labels,mouth,closed,score,time,spawn,last,frameTime,inferTime,seen,catches;
 const colors=['#ffbf58','#a4e4ce','#eca4ba','#baa3ef'];
-function cleanup(){playing=false;session++;cancelAnimationFrame(raf);stream?.getTracks().forEach(t=>t.stop());stream=null;video.srcObject=null;$('#end').hidden=true;$('.hud').hidden=badge.hidden=true;cover.hidden=false;start.disabled=false}
+function cleanup(){playing=false;session++;cancelAnimationFrame(raf);const camera=stream;stream=null;void stopRecording().finally(()=>camera?.getTracks().forEach(t=>t.stop()));video.srcObject=null;$('#end').hidden=true;$('.hud').hidden=badge.hidden=true;cover.hidden=false;start.disabled=false}
 function finish(message){cleanup();$('#message').textContent=message;start.textContent='▶   Play again'}
 function completed(){finish('Round complete! '+score+' points · '+catches+' marble'+(catches===1?'':'s')+' caught.');recordScore(score)}
 function enterFullscreen(){
@@ -41,10 +43,10 @@ $('#fullscreen').onclick=enterFullscreen;
 $('#restore').onclick=leaveFullscreen;
 document.addEventListener('fullscreenchange',()=>{if(!document.fullscreenElement)document.body.classList.remove('immersive')});
 async function begin(){enterFullscreen();let token=++session;start.disabled=true;$('#end').hidden=false;$('#message').textContent='Allow front-camera access to enter the pond.';
- try{if(!navigator.mediaDevices?.getUserMedia)throw Error('Camera access is unavailable. Open this page in a browser with camera support.');
+ try{await prepareRecording();if(token!==session)return;if(!navigator.mediaDevices?.getUserMedia)throw Error('Camera access is unavailable. Open this page in a browser with camera support.');
  const camera=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:'user'},width:{ideal:640},height:{ideal:480}},audio:false});if(token!==session){camera.getTracks().forEach(t=>t.stop());return}stream=camera;video.srcObject=stream;await video.play();if(token!==session)return;
  $('#message').textContent='Loading face tracking…';if(!model){const {FilesetResolver,FaceLandmarker}=await import('https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.22-rc.20250304/vision_bundle.mjs');const files=await FilesetResolver.forVisionTasks('https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.22-rc.20250304/wasm');if(token!==session)return;const loaded=await FaceLandmarker.createFromOptions(files,{baseOptions:{modelAssetPath:'https://storage.googleapis.com/mediapipe-models/face_landmarker/face_landmarker/float16/1/face_landmarker.task'},runningMode:'VIDEO',numFaces:1});if(token!==session){loaded.close();return}model=loaded}
- playing=true;balls=[];labels=[];mouth=null;closed=0;score=0;time=60;spawn=.4;seen=false;catches=0;last=performance.now();frameTime=-1;inferTime=-1000;cover.hidden=true;$('.hud').hidden=badge.hidden=false;$('#points').textContent=0;$('#time').textContent=60;$('#detected').textContent='Find your face';$('#bank').textContent='';$('#fill').style.width='0%';$('#payout').textContent='';payoutUntil=0;stream.getVideoTracks()[0].onended=()=>{if(playing)finish('Camera disconnected. Start again to reconnect.')};raf=requestAnimationFrame(tick)
+ startRecording(stream);playing=true;balls=[];labels=[];mouth=null;closed=0;score=0;time=60;spawn=.4;seen=false;catches=0;last=performance.now();frameTime=-1;inferTime=-1000;cover.hidden=true;$('.hud').hidden=badge.hidden=false;$('#points').textContent=0;$('#time').textContent=60;$('#detected').textContent='Find your face';$('#bank').textContent='';$('#fill').style.width='0%';$('#payout').textContent='';payoutUntil=0;stream.getVideoTracks()[0].onended=()=>{if(playing)finish('Camera disconnected. Start again to reconnect.')};raf=requestAnimationFrame(tick)
  }catch(e){if(token!==session)return;finish(e.name==='NotAllowedError'?'Camera access was denied. Allow the camera in your browser settings, then try again.':e.name==='NotFoundError'?'No camera found. Open this game on a device with a front camera.':'Could not start the camera or face tracker. '+e.message)}}
 function track(w,h,now){if(video.readyState<2||!video.videoWidth){mouth=null;return}if(video.currentTime===frameTime||now-inferTime<65)return;frameTime=video.currentTime;inferTime=now;const lm=model.detectForVideo(video,now).faceLandmarks[0];if(!lm){mouth=null;return}
  const [l,r,t,b]=[78,308,13,14].map(i=>mouthPoint(lm[i],w,h,video.videoWidth,video.videoHeight)),width=Math.hypot(l.x-r.x,l.y-r.y),gap=Math.hypot(t.x-b.x,t.y-b.y);
