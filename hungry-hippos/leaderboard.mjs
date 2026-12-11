@@ -13,7 +13,7 @@ dialog.innerHTML = `<h2 id="score-heading"></h2>
 <label>Public nickname <input required maxlength="16" autocomplete="off" autocapitalize="words"></label>
 <p data-error role="status"></p><div><button type="button" data-skip>Skip</button> <button type="submit">OK</button></div></form>
 <section hidden><p data-result></p><ol></ol><p data-status role="status"></p>
-<button type="button" data-refresh>Refresh</button> <button type="button" data-close>Close</button></section>`;
+<button type="button" data-refresh>Update Leaderboard</button> <button type="button" data-close>Close</button></section>`;
 document.body.append(dialog);
 const find = selector => dialog.querySelector(selector);
 const form = find('form');
@@ -57,7 +57,7 @@ async function refresh() {
     }));
     status.textContent = scores.length ? scores.length + ' saved scores · highest first' : 'No scores posted yet.';
   } catch {
-    if (version === fetchNumber) status.textContent = 'Could not load scores. Tap Refresh to try again.';
+    if (version === fetchNumber) status.textContent = 'Could not load scores. Tap Update Leaderboard to try again.';
   }
 }
 
