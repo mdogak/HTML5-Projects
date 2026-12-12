@@ -1,72 +1,79 @@
 {
   "company": {
-    "articles": [],
-    "checked": "2026-12-12T01:31:42.646341+00:00"
+    "articles": [
+      {
+        "title": "Amid Investor Questions on MPLX Buyout, TPH Floats Gas Spin-Off for Marathon - Hart Energy",
+        "link": "https://news.google.com/rss/articles/CBMilwFBVV95cUxNbWk3enJsT2E1VkVkMXJ5Mk1tb2luYlJwbmZIWmhuX2xJVDl1c3pPMmdpMTBCdnVhMmc5Nlp6cUV3MWxRNUZaTVBQWjFDQjh2WkFBU25lX25HRkp4bWxaMXYwWDVaRmZMUTRFYVNoTDdEak1MWVRDS3dwUmNmSEpsZ1pvOUVZNklNV3BFSFFFYWppVGpvQkxr?oc=5",
+        "pubDate": "2026-12-12T00:44:53+00:00",
+        "source": "Hart Energy"
+      }
+    ],
+    "checked": "2026-12-12T16:06:24.792259+00:00"
   },
   "industry": {
     "articles": [
       {
-        "title": "Brazilian deepwater drillers agree to merger - Upstream Online",
-        "link": "https://news.google.com/rss/articles/CBMipwFBVV95cUxNc3R6RmJnVjhRQkF1a184NC1xaHVSekVrVThXNHc3WGlodndRT2F2OVduV3g1QTdYSkRGcVIxQXhrWDl2dXFkNU84QUdsb0RTckZaWmEyN2ZuY0E3bjgxNzUwTEd1eTJiLWloU2JvYzBKRkM0ZG1iTmdOVGxVd1ViZGtrWUxxaUJMREZNUlZiNkUzbFcwUjgxd3ZBeXFfT1BLVGpTbEluaw?oc=5",
-        "pubDate": "2026-12-11T00:49:35+00:00",
-        "source": "Upstream Online"
-      },
-      {
         "title": "M&A: Williams Agrees to Buy Momentum Midstream for $5.5 Billion - EnergyNow.com",
         "link": "https://news.google.com/rss/articles/CBMikgFBVV95cUxNaHh5Rkhxdmw3U0lqSFJyQll3NTRmR1gzR2J6M2pxeHhCckRCOWlsdWdHRHdCRDlUZHk2bURFb3RiVXhWOVF0el93andESkVKUkVfZ2V4SUE2QXg0bVdOakxsWWJPRVY3Vkc3dnlzT0FHWGdBaVVrVmJ4VEdFWWFTNXpZb0xVQVhicVl6ZnY4LXRHZw?oc=5",
-        "pubDate": "2026-12-10T16:59:46+00:00",
+        "pubDate": "2026-12-11T22:42:57+00:00",
         "source": "EnergyNow.com"
       },
       {
-        "title": "Fitch Rates Howard Midstream's Proposed Senior Notes 'BB-' to Refinance Iron Horse Acquisition Debt - Wisevoter",
-        "link": "https://news.google.com/rss/articles/CBMijgFBVV95cUxPYmZvV2pNNWVadnlpbnczTl81QWxmNDVQSVJ6b0dCVV9QeGt3TUhLSUgwMHc2Q0VwOWVPNFF3Ui1lV0xHSjdZUm1iempmNy1QR2J1X0tGMFBFUmdaWHZfdk9YUUlTcWdNWDNIVVhMT0tXLWRXRUJ1alB0V0VpYkFfYjRhXzVPNTNobmFaYjRB?oc=5",
-        "pubDate": "2026-12-10T15:28:00+00:00",
+        "title": "Japex to Buy US Tight Oil and Gas Assets for $320 Million - EnergyNow.com",
+        "link": "https://news.google.com/rss/articles/CBMikAFBVV95cUxOTW9lWkQ2UWwtZ0NVSlJ6UHU3VHl6bmwyWjJMRzlRaFdDMTQyUk9Rc285bmJ6Q2pmeTlodlVBTFY0bXZsQkpGaEdYa2xpU0dkTWx6a0dQaXRlWW1QMWVNR3lqVDRibXE1MjdCdE1XRGJxNXpjN2xIclc3RXkzRThQUEhSYzlRU3UyZmx0UkljcjI?oc=5",
+        "pubDate": "2026-12-11T22:38:51+00:00",
+        "source": "EnergyNow.com"
+      },
+      {
+        "title": "Kenosis III Completes Acquisition of Texas Petroleum Investment Company, Adding More Than 2,000 Producing Wells - Wisevoter",
+        "link": "https://news.google.com/rss/articles/CBMinAFBVV95cUxNanRvV280NGZPYWRKR1pRUVFFSU92bUVUWUVLOXp1bVl3UzZqeEtVcE12cFZYR284dFB3RktxNl83U1VTN2xWTS15cWYzUVBReVByMXpwQnRZbmNXRmlMUlBMUFRJWlRJcmdIbTBkcHJGOHBzMURvNG91dmM2Rk83dDZUdUhKZGhkREpvQ3VIQ09ZQzgzeklqOFJQak8?oc=5",
+        "pubDate": "2026-12-11T22:24:00+00:00",
         "source": "Wisevoter"
       },
       {
-        "title": "Roche expands its multiple sclerosis pipeline with $1.45B Progentos acquisition - European Biotechnology Magazine",
-        "link": "https://news.google.com/rss/articles/CBMixAFBVV95cUxOdU03al82Rk1LRnhhTmM1ZUdUbFJPU2dVTDZRd2FlNDhxeTZOekFfRGU5SEFnbFFuNGs3VVdjY0ZaYWtUWkE4cHdDcWpKS0VTS29kRW5peGF0UUx2NVpBZm91cVRBbTBHa2Q3ODFyTFd4QUdOY0lWcmdOcUU2OGxVWjdMSFg4Rjl5SXhROFgxMDVMS3Fjc19DdFZNdWdYYWc3UktmeEhoQ3FseFpJS0R1MU4zS3REQUNfWU5QVGR4TWJqMnZN?oc=5",
-        "pubDate": "2026-12-10T13:15:35+00:00",
-        "source": "European Biotechnology Magazine"
+        "title": "Land acquisition hurdles expose cost of industrial development as Dangote recalls refinery struggles - Business News Nigeria",
+        "link": "https://news.google.com/rss/articles/CBMi3gFBVV95cUxQOWpIYjFRZWZZVjMxOFBHZDdxUWVJcl9yeWFyM01MRGJUSFRwLURlZV9kOVNSMkY4bHZwb1NyUlNoUlA0eGVlaHpUZkphTmVCSF9FczV5aVJlUXdQVXFrQ3ZxZ0hTUGxzbENfWGFpZXdTR0JJOWRBZXVBYllMdlo2UHItVDlTZEQ2ZHBfRTJpR2RJdTJOTmdhcUE3RExrNl9JMnNTb1pBSkVxZGdDVk5LVWFwYXJ2bk50OXZhN3VrLVJDY1FjOUd5bXNQMFRUYTlSbmJTZWVDRkhlOXZHWVE?oc=5",
+        "pubDate": "2026-12-11T21:03:05+00:00",
+        "source": "Business News Nigeria"
       },
       {
-        "title": "Union Budget 2027: Oil and gas mega merger proposed by NITI Aayog | Exclusive - Zee Business",
-        "link": "https://news.google.com/rss/articles/CBMixgFBVV95cUxNQnVkTVE0d2kzOS1BNWt5aThwWmxxQVlMRGFNOU5fRDNQRTdXYVEzSmRfZ2hVSDJqSzBaeS10U0VNQlJVNUlpaVkzRnFfOGxITC1zNF9wWndGbm12bDdnVnZ2N3lyakdibUhTZkVTcTlkLXEweFlrR3E5QVBVTV9UZU5zXzBYREZxSUFVUHFETEpjTnByQjhxbnR2aUV3dHVUcll3TWhPZUYxaEtET3U5Z2txS0M4dlgyUjJrSE5iZGc3Nl9sVkE?oc=5",
-        "pubDate": "2026-12-10T12:59:55+00:00",
-        "source": "Zee Business"
+        "title": "Ovintiv To Acquire CSV Midstream For $1.2 Billion To Expand Montney Natural Gas Infrastructure And Cash Flow - Pulse 2.0",
+        "link": "https://news.google.com/rss/articles/CBMixgFBVV95cUxPYktIRlh5cnowMkZYSlVXU3dZS0ozUHBnNFQyNEpCWlU2NjBza1didmxvN0dyRWdEOGttZ0tRa0xJMXFGNG9xQ2ZOWGMyRHNqX2VSVGlXTXFWWlBSYkFCWjdvOGJSeGtIa0lqZHdIS1N6bHNVbjItVTVPa3d2dHRLWmNBOUx3eFRiZDE0bjNIQ0xEejA4anN2MzdvajBGeUIyTl9WdTFYSjlMWWZlLTZfVzFHYjNMVHVLVkJpRlk5bW5QZWQ4NGc?oc=5",
+        "pubDate": "2026-12-11T18:02:32+00:00",
+        "source": "Pulse 2.0"
       },
       {
-        "title": "Motion discusses growth strategy, including acquisition pipeline - OPI - Office Products International",
-        "link": "https://news.google.com/rss/articles/CBMitAFBVV95cUxQM25hek53LW9abDZqOURxSnFLMTh0VW83U0pyY05JTVJHdEhPY2FQN3lLT1U4NmloSzJLUmZqTG9JUkVCZGVzSnl0bWRzRGdYSU1SZ050VmxWRkhweXVreWtyQ1dBMktKR3ByZmFMUzdqUFdmRklxUUJ1X0M5VmFDLWYzQUdDdDBGcFMwOGgtekdDT3FEQW5oRGpoY3dBcTJZck5aRmpLVDRnQUpmNHFtWm1lZXI?oc=5",
-        "pubDate": "2026-12-10T11:40:14+00:00",
-        "source": "OPI - Office Products International"
+        "title": "argenx stock: Forte deal adds FB102 to celiac Phase 3 pipeline - ad-hoc-news.de",
+        "link": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxPUS1DdXIxa2RzNkZQQVhOeVFmRWkxUEdvZG1faXVlNUdZYWhWaUQ3Sy1QUVRRSFZzcXUzX1hZTHlrUVdsalNLeTU2bk0xdGhjdTJWWjU3QjJEVTFfU0RMbS1rUk1GdlMtWkw1T2JmNnhNYWt3Y015U1lEU2NaWFA2RHRKOFo3N0lMcS1mZ3hjTzlkc3Q4Q3BhTHd6dFVRMnN0UGRLZzUtX2Y4SFo1VHgxVkZBdlFLaWFsS1ZxYW9TaklxQQ?oc=5",
+        "pubDate": "2026-12-11T16:22:29+00:00",
+        "source": "ad-hoc-news.de"
       },
       {
-        "title": "Kurdistan operator returns to growth ahead of planned merger - Upstream Online",
-        "link": "https://news.google.com/rss/articles/CBMitAFBVV95cUxOUjdZQXJwZ0NudUJQMWMtMVVjaWctS2tja3M5Z3RrUHAteF9KbjZyMTgtVnhhcmhYS3RIWHh4a0xwckJ2T1RzMXF2R1FlZ3VrblRJVTRRTzJGcllRRTEwSzRfT2dFSzQ4dnNhbWp1UndIMW9YT1VPSnRITHdxU1czUUQzSUprQ2ZWZnQ3eTFkVXZ5X2p1Z25idE5jOVM5NlE0b2tTbnZsTkM1Q2F4TzQ3a3hQY04?oc=5",
-        "pubDate": "2026-12-10T09:34:24+00:00",
-        "source": "Upstream Online"
+        "title": "Eli Lilly and Co. stock: Lilly signs USD 2.3B Ajax takeover - ad-hoc-news.de",
+        "link": "https://news.google.com/rss/articles/CBMivAFBVV95cUxNNjlkdkE1clM4ZXg1MzBFSzQyXzJKd2hrVDd1YmlTaXd5a1BFN214dXgzdzB2SkN5bnlOeS10ZFp5M01vSjlra1BuQ082TVBiR3YwSGthNzhabk1QSE5iWDA2bTVGZ2FqSWQyZktpMXh6MFFNOUl1LWZ5UzZadU82Y2pRejloU3l2YkJzRmdqQ1JlT0c2X0kyTVJuOFRIc1FtU0dwdFJMVHhSbnNNRFhDTC1OWC01WkxzX3V4WQ?oc=5",
+        "pubDate": "2026-12-11T15:35:59+00:00",
+        "source": "ad-hoc-news.de"
       },
       {
-        "title": "Eco Atlantic Oil and Gas Ltd Commences 3D Seismic Acquisition on Namibian Licences - www.marketscreener.com",
-        "link": "https://news.google.com/rss/articles/CBMi0AFBVV95cUxPenFQVzFITVprNGhzbzM5TmJvOUtvNU83bDR2ZDZfMlJFeWFiLW5iZ0dfT1NSZzNHQzRiSVJGMm1iUFJ6VDh4TmhITWtYd1RYWmNTek42d1RoQ0lFQUdoRUZFQXFNSElZUWVDZHRYMG0xcGI3N25IT2RJamFpVXRuMWhzWFQ5YjRBUXpiVW5iaXNOaXpNY0lWNi1STU9na21kVEdXNm5GakVWTFpXVGhBaUJ0b2xxQnJOZjgzQjBQUTNZM3gtT2c1dGlwbXBsbXhO?oc=5",
-        "pubDate": "2026-12-10T08:23:25+00:00",
-        "source": "www.marketscreener.com"
+        "title": "Ozona CCS Buys 181-Mile Trinity CO2 Pipeline to Anchor Permian Carbon Network - ESG News",
+        "link": "https://news.google.com/rss/articles/CBMia0FVX3lxTE5rTFdGSVNjX1ZhbDI0eEFmVWhDTEQyVGtzNXp6WUlzZ1NNcmxKSUE1amFELVpkZE5fWVJIb1lfNUpxakZpY01XZlBBNlhXeWhSY09sQXpJZjFqRFJ1TXlIUEVydzl5ZkF3UWVN?oc=5",
+        "pubDate": "2026-12-11T15:32:06+00:00",
+        "source": "ESG News"
       },
       {
-        "title": "Eco (Atlantic) Oil and Gas Ltd. Announces 3D Seismic Acquisition on Namibian Licences - ACCESS Newswire",
-        "link": "https://news.google.com/rss/articles/CBMi5AFBVV95cUxOQklTblJ1Tzl2SGMyUHItSEtPcXZWZFFoNkd0RGVoRUh0SmN4akllb2V0SkZqMFN6Rk5QdlJUZ3c2Tk9uZDZBbE85a29BQjNXVTFDNEZ1T2J3WWhxbmN1aG5KdnRNTjV2Z2lqelF6ZTFmTUp2LVkyYmJTLTlxT19vVlNUTVdwc0lQWVItRGlFU3BYTTFBSy1NbHhsUDNJaWgwc1NhRkZGdFN3aldkdHh4MUNQOUt5TXJJcU5HdnB4QkxBVzExcDhnYkVoWUxMSkx6aXRvc29TZ1JfZlg5U1d6Njd4RHU?oc=5",
-        "pubDate": "2026-12-10T02:00:00+00:00",
-        "source": "ACCESS Newswire"
+        "title": "Diploma PLC (LSE:DPLM) Slips as Specialist Distribution Strategy and Acquisition Pipeline Keep Attention on Long-Term Compounding - kalkine.co.uk",
+        "link": "https://news.google.com/rss/articles/CBMi-AFBVV95cUxQV0d4WnJGdnNxdjJMLWY5YXRxNWJNN2xBWl9DNTVXSDdNTGZJYk5NOTk1SjVaMGpKOHFScTlhRlF0UHlzS2ZheWkwREZqaWpjLW1zYU9qZ21sWDE1Q0VYbTV0dE1xS1J1R2dJY2lLY3NNTVlrdzdqdV96a1dmcGh5RmpERHo0a1RRSGlqeENPdEdFZlRXZEE3amRnZ0VnVXNxMXd6RDgzaG1ZT2ExbE1EN3FqeE9NcEM1RUJReFUzSWcxR0pEb1hYRUxGU3diUTdlX1N0SjZhZDRuellBNjFFWW5OblczUUd5RWFybHF0THBFa2IwU05iMQ?oc=5",
+        "pubDate": "2026-12-11T13:25:00+00:00",
+        "source": "kalkine.co.uk"
       },
       {
-        "title": "Bristol Myers Squibb nears Halia acquisition in blood cancer pipeline push - Traders Union",
-        "link": "https://news.google.com/rss/articles/CBMilwFBVV95cUxNLWJUSmZWLXBsZWFqbUJvLVZEMDhBV2ZfM2ZSUENPY3k3VFJhYVQzS1o1SEZERVhaSFBfS0hzU2VHcDhrZ2ZIcWtGMTJsSElNWEVqUERxajNyY3MtenJ3TGJMMHNiWWx1M0YwdTZ3aTdUaDNOTFdOSjJGYm1TRWlkWDM5Q091ZmZ6emhpUEFRbGlJMHhkSmRB?oc=5",
-        "pubDate": "2026-12-10T01:24:30+00:00",
-        "source": "Traders Union"
+        "title": "Artiva Signs All-Stock Merger Deal With Pinnacle Medicines - StockTitan",
+        "link": "https://news.google.com/rss/articles/CBMitwFBVV95cUxQeGZ2cTZidGtoanNrdUVIOXB4Ry1ZMk9iU0xvM3NmTFh0blQzMnRwWWQwX2p3aE5DWDBVTy1ocUFnbXQxeWw5ek43U3F2cjBLaXliUjI0MEdTQ1ZTYVFmb3NTOTQ0c3lQdXFFT1J3bmc5NmJNZnRQNUNxS1AzNmZZcXVaTVFwWWh5ZzBFU2t4RlNPWFd0TDJDZzNmQkNUWEpoR2lHSjN1SmF5MThMWUYtM2dCQ0JzTTQ?oc=5",
+        "pubDate": "2026-12-11T11:30:00+00:00",
+        "source": "StockTitan"
       }
     ],
-    "checked": "2026-12-11T08:04:39.914332+00:00"
+    "checked": "2026-12-12T16:06:24.792259+00:00"
   },
   "oil": {
     "date": "2026-12-08",
