@@ -1,2 +1,1 @@
-// Set to your deployed private check-in Worker origin (no trailing slash).
-window.CHECKIN_API = '';
+window.CHECKIN_API = 'https://mdogak-dial-store.honedepoch3.chatgpt.site';
