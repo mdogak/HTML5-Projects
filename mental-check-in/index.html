@@ -28,6 +28,13 @@
 <section class="stamp" aria-label="Last adjustment">Last adjusted<time id="updated">Not yet adjusted</time></section>
 <div class="buttons"><button id="retry" hidden>Retry saving</button><button id="refresh" hidden>Refresh status</button></div>
 <section class="sessionActions"><button id="share" type="button" disabled>Copy Session Link</button><button id="newSession" type="button" aria-describedby="sessionWarning">Create New Session</button><p id="sessionWarning" class="privacy" hidden>Replaces the current session on this device with a new session and unique link. The previous session and link remain valid.</p></section>
+<dialog id="dialConfirm" aria-labelledby="dialConfirmTitle" aria-describedby="dialConfirmText">
+<h2 id="dialConfirmTitle">Update check-in?</h2>
+<p id="dialConfirmText">Did you mean to change the dial?</p>
+<div id="dialProposed" style="font-size:21px;font-weight:750;margin:14px 0"></div>
+<div class="buttons"><button id="cancelDial" type="button" autofocus>Cancel</button><button id="confirmDial" type="button" style="background:#152d49;color:white;border-color:#152d49">Confirm Change</button></div>
+<p class="privacy">Nothing is saved until you confirm.</p>
+</dialog>
 <dialog id="sessionDialog" aria-labelledby="newTitle"><form id="sessionForm"><h2 id="newTitle">New Session</h2><p id="sessionRequired" class="privacy" hidden>Create a named session before using this feature.</p><p id="replaceWarning" hidden>You are about to switch away from this session and replace the current link with a new one. The old session and its saved data will not be deleted. To return, reopen the old link.</p><label for="titleInput">Session title</label><input id="titleInput" required maxlength="60" autocomplete="off" placeholder="e.g. Daily Check-In"><p class="privacy">Use a neutral title rather than a full name or other identifying information.</p><div class="buttons"><button type="button" id="cancelSession">Cancel</button><button type="submit" id="createSession">Create Session</button></div></form></dialog>
 <div class="crisis">If you are thinking about self-harm, tell a trusted person and seek urgent help, or call/text <a href="tel:988">988</a>.<br><span class="immediate">If you are in immediate danger, call <a href="tel:911">911</a>.</span> This check-in does not send emergency alerts and is not monitored continuously.</div>
 <p class="privacy" id="privacy"></p>
@@ -48,7 +55,7 @@ const ns='http://www.w3.org/2000/svg', point=(r,a)=>[500+r*Math.cos(a*Math.PI/18
 for(let i=0;i<4;i++){let a=180-i*45,b=a-45,p=point(480,a),q=point(480,b);let path=document.createElementNS(ns,'path');path.setAttribute('d','M500 500 L'+p.join(' ')+' A480 480 0 0 1 '+q.join(' ')+' Z');path.setAttribute('fill',colors[i]);path.setAttribute('stroke','white');path.setAttribute('stroke-width','6');$('zones').append(path)}
 const outline=document.createElementNS(ns,'path');outline.setAttribute('d','M20 500 A480 480 0 0 1 980 500 Z');outline.setAttribute('fill','none');outline.setAttribute('stroke','#152d49');outline.setAttribute('stroke-width','10');outline.setAttribute('stroke-linejoin','round');$('zones').append(outline);
 const endpoint=(window.CHECKIN_API||'').replace(/\/$/,'');
-let key,id,position=null,record=null,pending=null,drag=false,busy=false,ready=false,readVersion=0;
+let key,id,position=null,record=null,pending=null,drag=false,busy=false,ready=false,readVersion=0,proposed=null;
 const defaultTitle='Mental Health Check-In', prefix='check-in-session-v2:';
 const hex=a=>Array.from(a,b=>b.toString(16).padStart(2,'0')).join('');
 const fromHex=s=>Uint8Array.from(s.match(/../g),v=>parseInt(v,16));
@@ -60,21 +67,38 @@ function valid(r){return r&&typeof r.title==='string'&&r.title.trim().length>0&&
 function apply(r){record=r;render(r?r.value:null);stamp(r);$('sessionTitle').textContent=r?.title||defaultTitle;ready=!!r;$('share').disabled=!r;updateSessionAction();syncReminderSettings();syncMonitorSettings()}
 function updateSessionAction(){const replacing=!!location.hash;$('newSession').textContent=replacing?'Replace Current Session & Link':'Create New Session';$('newSession').classList.toggle('replacing',replacing);$('sessionWarning').hidden=!replacing;}
 function fromPointer(e){const p=svg.createSVGPoint();p.x=e.clientX;p.y=e.clientY;const q=p.matrixTransform(svg.getScreenCTM().inverse());const a=Math.atan2(Math.max(0,500-q.y),q.x-500)*180/Math.PI;return Math.round(Math.max(0,Math.min(100,(180-a)/1.8)))}
-svg.addEventListener('pointerdown',e=>{if(busy||pending||e.button!==0)return;if(!ready){openSessionDialog('dial');return}drag=true;svg.setPointerCapture(e.pointerId);render(fromPointer(e));setSync('Release to save');e.preventDefault()});
+svg.addEventListener('pointerdown',e=>{if(busy||pending||proposed!==null||e.button!==0)return;if(!ready){openSessionDialog('dial');return}drag=true;svg.setPointerCapture(e.pointerId);render(fromPointer(e));setSync('Release to review change');e.preventDefault()});
 svg.addEventListener('pointermove',e=>{if(drag)render(fromPointer(e))});
-svg.addEventListener('pointerup',e=>{if(!drag)return;drag=false;render(fromPointer(e));void commit(position)});
+svg.addEventListener('pointerup',e=>{if(!drag)return;drag=false;render(fromPointer(e));reviewDial(position)});
 svg.addEventListener('pointercancel',()=>{if(drag){drag=false;apply(record);setSync('Adjustment canceled')}});
-svg.addEventListener('keydown',e=>{if(busy||pending)return;const d={ArrowLeft:-1,ArrowDown:-1,ArrowRight:1,ArrowUp:1,PageDown:-10,PageUp:10};let v;if(e.key in d)v=Math.max(0,Math.min(100,(position??50)+d[e.key]));else if(e.key==='Home')v=0;else if(e.key==='End')v=100;else return;e.preventDefault();if(!ready){openSessionDialog('dial');return}render(v);void commit(v)});
+svg.addEventListener('keydown',e=>{if(busy||pending||proposed!==null)return;const d={ArrowLeft:-1,ArrowDown:-1,ArrowRight:1,ArrowUp:1,PageDown:-10,PageUp:10};let v;if(e.key in d)v=Math.max(0,Math.min(100,(position??50)+d[e.key]));else if(e.key==='Home')v=0;else if(e.key==='End')v=100;else return;e.preventDefault();if(!ready){openSessionDialog('dial');return}render(v);reviewDial(v)});
 async function setSession(secret){if(!/^[a-f0-9]{64}$/.test(secret))throw Error('Invalid session link');const bytes=fromHex(secret);key=await crypto.subtle.importKey('raw',bytes,'AES-GCM',false,['encrypt','decrypt']);id=hex(new Uint8Array(await crypto.subtle.digest('SHA-256',bytes)));history.replaceState(null,'',location.pathname+location.search+'#'+secret);updateSessionAction();$('refresh').hidden=!endpoint}
 async function encrypt(r){const iv=crypto.getRandomValues(new Uint8Array(12));const cipher=await crypto.subtle.encrypt({name:'AES-GCM',iv},key,new TextEncoder().encode(JSON.stringify(r)));return {iv:b64(iv),cipher:b64(cipher)}}
 async function decrypt(x){const plain=await crypto.subtle.decrypt({name:'AES-GCM',iv:un64(x.iv)},key,un64(x.cipher));const r=JSON.parse(new TextDecoder().decode(plain));if(!valid(r))throw Error('Invalid check-in');return r}
-async function load(){if(!id||busy||drag||pending)return;const version=++readVersion;try{let r=null;if(endpoint){const response=await fetch(endpoint+'/checkin/'+id,{cache:'no-store',signal:AbortSignal.timeout(10000)});if(response.status!==404){if(!response.ok)throw Error();r=await decrypt(await response.json())}}else{const x=localStorage.getItem(prefix+id);if(x)r=await decrypt(JSON.parse(x))}if(version!==readVersion||busy||drag||pending)return;const previous=record;apply(r);if(previous&&r&&previous.value!==r.value&&r.value!==null)notifyMonitor();setSync(r?(endpoint?'Synced online':'Saved on this device only'):(endpoint?'Session not found. Check the link or create a new session.':'Session unavailable on this device — online storage is not configured.'),!r)}catch{if(version===readVersion&&!busy&&!drag&&!pending)setSync('Could not load session — displayed status may be outdated.',true)}}
+async function load(){if(!id||busy||drag||pending||proposed!==null)return;const version=++readVersion;try{let r=null;if(endpoint){const response=await fetch(endpoint+'/checkin/'+id,{cache:'no-store',signal:AbortSignal.timeout(10000)});if(response.status!==404){if(!response.ok)throw Error();r=await decrypt(await response.json())}}else{const x=localStorage.getItem(prefix+id);if(x)r=await decrypt(JSON.parse(x))}if(version!==readVersion||busy||drag||pending||proposed!==null)return;const previous=record;apply(r);if(previous&&r&&previous.value!==r.value&&r.value!==null)notifyMonitor();setSync(r?(endpoint?'Synced online':'Saved on this device only'):(endpoint?'Session not found. Check the link or create a new session.':'Session unavailable on this device — online storage is not configured.'),!r)}catch{if(version===readVersion&&!busy&&!drag&&!pending&&proposed===null)setSync('Could not load session — displayed status may be outdated.',true)}}
+function reviewDial(v){
+ if(!ready||busy||pending||!record||proposed!==null)return;
+ if(v===record.value){render(record.value);setSync(endpoint?'No change — saved position retained':'No change — saved position retained on this device');return}
+ proposed=v;++readVersion;const category=names[Math.min(3,Math.floor(v/25))];
+ $('dialProposed').textContent=category;
+ $('dialProposed').style.color='#10233e';
+ setSync('Awaiting confirmation — not saved');
+ $('dialConfirm').showModal();$('cancelDial').focus();
+}
+function cancelDialChange(){
+ proposed=null;apply(record);setSync('Change canceled — saved position retained');
+ if($('dialConfirm').open)$('dialConfirm').close();
+ if(endpoint)void load();
+}
+$('cancelDial').onclick=cancelDialChange;
+$('dialConfirm').addEventListener('cancel',e=>{e.preventDefault();cancelDialChange()});
+$('confirmDial').onclick=()=>{if(proposed===null)return;const v=proposed;proposed=null;$('dialConfirm').close();void commit(v)};
 async function commit(v){if(!ready||busy||pending||!record)return;pending={title:record.title,value:v,updated:new Date().toISOString()};await save()}
 async function save(){if(busy||!pending)return;busy=true;++readVersion;$('newSession').disabled=true;$('retry').hidden=true;setSync('Saving…');try{const data=await encrypt(pending);if(endpoint){const res=await fetch(endpoint+'/checkin/'+id,{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify(data),signal:AbortSignal.timeout(12000)});if(!res.ok)throw Error()}else{localStorage.setItem(prefix+id,JSON.stringify(data))}apply(pending);pending=null;finishCreationPreference();setSync(endpoint?'Saved online':'Saved on this device only')}catch{setSync('Not saved — retry to save this session or adjustment.',true);$('retry').hidden=false}finally{busy=false;$('newSession').disabled=false}}
 $('retry').onclick=save;$('refresh').onclick=load;
 $('share').onclick=async()=>{if(!record||!location.hash)return;try{await navigator.clipboard.writeText(location.href);setSync(endpoint?'Private session link copied. Share only with people you trust.':'Link copied — this session is currently available only in this browser.',!endpoint)}catch{window.prompt('Copy the entire private session link. '+(endpoint?'Share only with trusted people.':'Online sharing is not configured.'),location.href)}};
 let creationPreference=null,preferenceAfterSave=null;
-function openSessionDialog(feature=null){if(busy||drag||$('sessionDialog').open)return;if(pending&&!confirm('An adjustment is not saved. Create a new session anyway?'))return;creationPreference=feature;$('sessionRequired').hidden=!feature;const replacing=!!location.hash;$('newTitle').textContent=replacing?'Replace Current Session?':'New Session';$('replaceWarning').hidden=!replacing;$('createSession').textContent=replacing?'Confirm — Create New Link':'Create Session';$('createSession').classList.toggle('replacing',replacing);$('titleInput').value='';$('sessionDialog').showModal();if(replacing)$('cancelSession').focus();else $('titleInput').focus()}
+function openSessionDialog(feature=null){if(busy||drag||proposed!==null||$('sessionDialog').open)return;if(pending&&!confirm('An adjustment is not saved. Create a new session anyway?'))return;creationPreference=feature;$('sessionRequired').hidden=!feature;const replacing=!!location.hash;$('newTitle').textContent=replacing?'Replace Current Session?':'New Session';$('replaceWarning').hidden=!replacing;$('createSession').textContent=replacing?'Confirm — Create New Link':'Create Session';$('createSession').classList.toggle('replacing',replacing);$('titleInput').value='';$('sessionDialog').showModal();if(replacing)$('cancelSession').focus();else $('titleInput').focus()}
 $('newSession').onclick=()=>openSessionDialog();
 $('cancelSession').onclick=()=>{$('sessionDialog').close();creationPreference=null};
 $('sessionDialog').addEventListener('cancel',()=>{creationPreference=null});
@@ -93,7 +117,7 @@ function syncReminderSettings(){
 }
 function checkReminder(){
  const banner=$('reminderBanner');banner.hidden=true;activeSlot=null;
- if(!record||!id||!reminderEnabled||document.hidden||drag||busy||pending)return;
+ if(!record||!id||!reminderEnabled||document.hidden||drag||busy||pending||proposed!==null)return;
  const now=new Date();if(now.getHours()<7||now.getHours()>=22)return;
  const hour=reminderHours.filter(h=>h<=now.getHours()).pop();
  if(hour===undefined)return;
