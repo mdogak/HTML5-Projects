@@ -6,7 +6,7 @@
 <title>Mental Health Check-In</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#fff;color:#10233e;font:16px system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;text-align:center}main{max-width:790px;margin:auto;padding:24px 12px max(24px,env(safe-area-inset-bottom))}h1{font-size:clamp(28px,6.5vw,48px);line-height:1.05;letter-spacing:-.04em;margin:8px 0 10px} .subtitle{color:#42566e;font-style:italic;font-size:clamp(15px,3.6vw,23px);margin:0}.accent{height:5px;width:36%;margin:12px auto 14px;background:#82bd56;border-radius:100%}svg{display:block;width:100%;height:auto;overflow:visible;touch-action:none;user-select:none;-webkit-user-select:none;cursor:grab}svg:active{cursor:grabbing}svg:focus-visible{outline:3px solid #446da0;border-radius:12px}svg text{pointer-events:none;font-family:system-ui,sans-serif;text-anchor:middle;font-weight:750;fill:#10233e}svg .detail{font-size:24px;font-weight:500}svg .zone{font-size:38px;font-weight:850}svg .white{fill:white} .hint{color:#56677a;font-size:14px;margin:4px 0 14px}.current{display:flex;align-items:center;justify-content:center;gap:9px;font-size:23px;font-weight:750;min-height:34px}.dot{width:14px;height:14px;border-radius:50%;background:#a7adb3}.save{font-size:14px;color:#506174;min-height:22px;margin:4px 0}.crisis{margin:16px 0;background:#eaf1f5;border-radius:18px;padding:15px 14px;line-height:1.45;font-size:15px;text-align:left}.crisis a{color:#10233e;font-weight:750}.immediate{font-weight:700}button{font:inherit;border:1px solid #a8b5c4;border-radius:12px;background:white;color:#10233e;padding:10px 16px;cursor:pointer}button:disabled{opacity:.5;cursor:default}.buttons{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin:12px 0}.privacy{font-size:12px;color:#56677a;line-height:1.45;max-width:520px;margin:8px auto}.stamp{margin:20px 0 0;padding:14px 0 0;border-top:1px solid #e0e5ea;color:#344961;font-size:14px}.stamp time{display:block;font-size:17px;font-weight:700;margin-top:4px}.alert{color:#9e2b28} [hidden]{display:none!important}h1{overflow-wrap:anywhere}dialog{width:min(92vw,430px);border:1px solid #c3cfd9;border-radius:18px;padding:22px;color:#10233e;background:white}dialog::backdrop{background:#10233e80}dialog h2{margin:0 0 16px}dialog label{display:block;text-align:left;font-weight:700;margin-bottom:6px}dialog input{width:100%;font:inherit;padding:12px;border:1px solid #a8b5c4;border-radius:10px}#createSession{background:#152d49;color:white;border-color:#152d49}.sessionActions{margin:30px 0 0;padding:18px 0 0;border-top:1px solid #e0e5ea}#newSession{background:white;color:#344961;border-color:#a8b5c4;font-size:14px}#newSession.replacing{color:#9e2b28;border-color:#c8a3a3}#replaceWarning{font-size:14px;line-height:1.5;color:#9e2b28;text-align:left}#createSession.replacing{background:#9e2b28;border-color:#9e2b28}
-</style>
+.reminderSettings{margin:22px auto 0;padding:14px 16px;border:1px solid #d4dfe7;border-radius:14px;max-width:480px;text-align:left}.reminderToggle{display:flex;align-items:center;justify-content:space-between;gap:12px;cursor:pointer}.reminderToggle small{display:block;font-size:13px;color:#536779;margin-top:4px}.reminderToggle input{appearance:none;-webkit-appearance:none;width:48px;height:28px;flex:none;border-radius:30px;background:#aab5bf;position:relative;margin:0;cursor:pointer}.reminderToggle input:before{content:"";position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:white;transition:transform .12s}.reminderToggle input:checked{background:#467c32}.reminderToggle input:checked:before{transform:translateX(20px)}.reminderToggle input:focus-visible{outline:3px solid #446da0;outline-offset:3px}.reminderSettings .privacy{margin:8px 0 0}.reminderBanner{background:#eef4e8;border:1px solid #a4bd8c;border-radius:12px;padding:12px;margin:8px 0;color:#234329}.reminderBanner p{margin:4px 0 8px;font-size:14px}.reminderBanner button{font-size:13px;padding:6px 12px}</style>
 </head>
 <body><main>
 <h1 id="sessionTitle">Mental Health Check-In</h1><p class="subtitle">A simple gauge for how I’m doing today</p><div class="accent"></div>
@@ -20,6 +20,7 @@
 </g>
 <g id="needle" visibility="hidden"><path d="M-15 9 L-6 -408 Q0 -430 6 -408 L15 9 Z" fill="#152d49" stroke="white" stroke-width="4" stroke-linejoin="round"/><circle r="39" fill="#132a44" stroke="#fff" stroke-width="3"/><circle r="22" fill="#d9e1e9"/></g><circle id="emptyHub" cx="500" cy="500" r="29" fill="#cbd5df" stroke="#142b46" stroke-width="8"/>
 </svg>
+<aside id="reminderBanner" class="reminderBanner" hidden role="status"><strong>Time for a check-in</strong><p>Take a moment to update your dial when you’re ready.</p><button id="dismissReminder" type="button">Dismiss</button></aside>
 <p class="hint" id="hint">Drag the needle or tap anywhere on the dial.</p>
 <div class="current" aria-live="polite"><span class="dot" id="dot"></span><span id="status">Not yet set</span></div>
 <p class="save" id="sync" role="status">Loading…</p>
@@ -28,6 +29,10 @@
 <dialog id="sessionDialog" aria-labelledby="newTitle"><form id="sessionForm"><h2 id="newTitle">New Session</h2><p id="replaceWarning" hidden>You are about to switch away from this session and replace the current link with a new one. The old session and its saved data will not be deleted. To return, reopen the old link.</p><label for="titleInput">Session title</label><input id="titleInput" required maxlength="60" autocomplete="off" placeholder="e.g. Daily Check-In"><p class="privacy">Use a neutral title rather than a full name or other identifying information.</p><div class="buttons"><button type="button" id="cancelSession">Cancel</button><button type="submit" id="createSession">Create Session</button></div></form></dialog>
 <div class="crisis">If you are thinking about self-harm, tell a trusted person and seek urgent help, or call/text <a href="tel:988">988</a>.<br><span class="immediate">If you are in immediate danger, call <a href="tel:911">911</a>.</span> This check-in does not send emergency alerts and is not monitored continuously.</div>
 <p class="privacy" id="privacy"></p>
+<section id="reminderSettings" class="reminderSettings" hidden aria-label="Check-in reminders">
+<label class="reminderToggle" for="reminderEnabled"><span><strong>Check-in reminders</strong><small>7 AM · 11 AM · 3 PM · 7 PM</small></span><input id="reminderEnabled" type="checkbox" role="switch" aria-describedby="reminderNote"></label>
+<p id="reminderNote" class="privacy">Uses your device’s local time. Reminders currently appear only while this app is open. This setting applies to this device and session.</p>
+</section>
 <footer class="sessionActions"><button id="newSession" type="button" aria-describedby="sessionWarning">Create New Session</button><p id="sessionWarning" class="privacy" hidden>Replaces the current session on this device with a new session and unique link. The previous session and link remain valid.</p></footer>
 </main>
 <script src="config.js"></script>
@@ -47,7 +52,7 @@ function render(v){position=v;const z=v===null?-1:Math.min(3,Math.floor(v/25));$
 function stamp(r){const t=$('updated');t.textContent=r?.updated?new Intl.DateTimeFormat('en-US',{dateStyle:'medium',timeStyle:'short'}).format(new Date(r.updated)):'Not yet adjusted';if(r?.updated)t.dateTime=r.updated;else t.removeAttribute('datetime')}
 function setSync(msg,error=false){$('sync').textContent=msg;$('sync').classList.toggle('alert',error)}
 function valid(r){return r&&typeof r.title==='string'&&r.title.trim().length>0&&r.title.length<=60&&((r.value===null&&r.updated===null)||(Number.isInteger(r.value)&&r.value>=0&&r.value<=100&&typeof r.updated==='string'&&Number.isFinite(Date.parse(r.updated))))}
-function apply(r){record=r;render(r?r.value:null);stamp(r);$('sessionTitle').textContent=r?.title||defaultTitle;ready=!!r;$('share').hidden=!endpoint||!r;updateSessionAction()}
+function apply(r){record=r;render(r?r.value:null);stamp(r);$('sessionTitle').textContent=r?.title||defaultTitle;ready=!!r;$('share').hidden=!endpoint||!r;updateSessionAction();syncReminderSettings()}
 function updateSessionAction(){const replacing=!!location.hash;$('newSession').textContent=replacing?'Replace Current Session & Link':'Create New Session';$('newSession').classList.toggle('replacing',replacing);$('sessionWarning').hidden=!replacing;}
 function fromPointer(e){const p=svg.createSVGPoint();p.x=e.clientX;p.y=e.clientY;const q=p.matrixTransform(svg.getScreenCTM().inverse());const a=Math.atan2(Math.max(0,500-q.y),q.x-500)*180/Math.PI;return Math.round(Math.max(0,Math.min(100,(180-a)/1.8)))}
 svg.addEventListener('pointerdown',e=>{if(!ready||busy||pending||e.button!==0)return;drag=true;svg.setPointerCapture(e.pointerId);render(fromPointer(e));setSync('Release to save');e.preventDefault()});
@@ -67,5 +72,38 @@ $('newSession').onclick=()=>{if(busy||drag)return;if(pending&&!confirm('An adjus
 $('cancelSession').onclick=()=>$('sessionDialog').close();
 $('sessionForm').onsubmit=async e=>{e.preventDefault();if(busy||drag)return;const title=$('titleInput').value.trim();if(!title){$('titleInput').focus();return}$('sessionDialog').close();busy=true;++readVersion;pending=null;$('retry').hidden=true;$('newSession').disabled=true;apply(null);try{await setSession(hex(crypto.getRandomValues(new Uint8Array(32))));pending={title,value:null,updated:null};$('sessionTitle').textContent=title}catch{setSync('Unable to create session.',true)}finally{busy=false;$('newSession').disabled=false}if(pending)await save()};
 async function init(){apply(null);$('privacy').textContent=endpoint?'Only the encrypted session title, latest percentage and adjustment time are stored. Anyone with the full private link can view and adjust it. Share it only with trusted people.':'Preview mode: each session is saved separately in this browser only. Online synchronization is not configured, so links cannot share data across devices.';setSync('Tap New Session to get started.');if(location.hash){try{await setSession(location.hash.slice(1));await load()}catch{setSync('Unable to open this session. Check the full link.',true)}}if(endpoint){setInterval(()=>{if(!document.hidden)void load()},15000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)void load()})}}
+// Reminders are a per-device, per-session preference; never uploaded.
+const reminderHours=[7,11,15,19];
+let reminderSession=null, reminderEnabled=false, dismissedSlot=null, activeSlot=null;
+function reminderKey(suffix){return 'check-in-reminders-v1:'+id+':'+suffix}
+function localGet(k){try{return localStorage.getItem(k)}catch{return null}}
+function localPut(k,v){try{localStorage.setItem(k,v);return true}catch{return false}}
+function syncReminderSettings(){
+ $('reminderSettings').hidden=!record||!id;
+ if(!record||!id){$('reminderBanner').hidden=true;return}
+ if(reminderSession!==id){reminderSession=id;reminderEnabled=localGet(reminderKey('enabled'))==='1';dismissedSlot=localGet(reminderKey('dismissed'));activeSlot=null;$('reminderEnabled').checked=reminderEnabled;$('reminderNote').textContent='Uses your device’s local time. Reminders currently appear only while this app is open. This setting applies to this device and session.'}
+ checkReminder();
+}
+function checkReminder(){
+ const banner=$('reminderBanner');banner.hidden=true;activeSlot=null;
+ if(!record||!id||!reminderEnabled||document.hidden||drag||busy||pending)return;
+ const now=new Date();if(now.getHours()<7||now.getHours()>=22)return;
+ const hour=reminderHours.filter(h=>h<=now.getHours()).pop();
+ if(hour===undefined)return;
+ const due=new Date(now);due.setHours(hour,0,0,0);
+ const slot=[now.getFullYear(),now.getMonth()+1,now.getDate(),hour].join('-');
+ if(dismissedSlot===slot||(record.updated&&Date.parse(record.updated)>=due.getTime()))return;
+ activeSlot=slot;banner.hidden=false;
+}
+$('reminderEnabled').addEventListener('change',()=>{
+ reminderEnabled=$('reminderEnabled').checked;
+ const ok=localPut(reminderKey('enabled'),reminderEnabled?'1':'0');
+ if(!ok)$('reminderNote').textContent='Reminders only work while this app is open. Your browser did not save the preference; it may reset when you reopen the app.';
+ checkReminder();
+});
+$('dismissReminder').onclick=()=>{if(activeSlot){dismissedSlot=activeSlot;localPut(reminderKey('dismissed'),dismissedSlot)}checkReminder()};
+setInterval(checkReminder,15000);
+document.addEventListener('visibilitychange',checkReminder);
+window.addEventListener('focus',checkReminder);
 void init();
 </script></body></html>
