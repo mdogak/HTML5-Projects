@@ -37,21 +37,9 @@
   "industry": {
     "articles": [
       {
-        "title": "APi Group (APG) Targets $10B Revenue in 2027 as Acquisition Pipeline Stays Active - GuruFocus",
-        "link": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxOY1JxdEJ1cVIybDBNeG4tUzhrVm03ajYzLW4tX212QXV3cGdmaTVkU2NGeWJFeUtJU05vX0xlMF9hSDFNUlRfc1VaYmdIdk9RSXlTdXNIYUttYkxFRGdwQXYyYUw2Q1JLVklYbnhUQ2xYRnB1VHlCNXNKZWQ2cTVkdVFkWEEyd24yWlRlWW52UUdEaW9SWng4UHhVb05UdzE2Rm1kT1lOVFRiQktzaThwS2tldFkwcFh1?oc=5",
-        "pubDate": "2026-12-16T13:04:30+00:00",
-        "source": "GuruFocus"
-      },
-      {
         "title": "Gandhar Coal acquires 20,000 shares of Gandhar Oil Refinery - scanx.trade",
         "link": "https://news.google.com/rss/articles/CBMivwFBVV95cUxQVEtPeHBVVHMxRjM3TnJKbElDZTNpUXhOQVhmUE9wbmpwenhYSXI4cU5jYkU0cFRKY1ZSU1A2RDhFSG00N2d2bTR2OWRKekN6Z18wN2pOclpPdEdvQTM0WXA2bmh5UnY5SlVMLUJ3THZlOGVWZ2hiQ1IycTRRMm10OWlKeVlZRDFKU1NrQ2ZzOUtFQXRwb2tZVzBxSkdVcGpSRVVsS1lvRFEyVVBRUWw4Wms1aXRVQ0RvOHVDeHpxWQ?oc=5",
         "pubDate": "2026-12-16T10:26:47+00:00",
-        "source": "scanx.trade"
-      },
-      {
-        "title": "Biogen completes RayThera acquisition to expand immunology pipeline - scanx.trade",
-        "link": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxQQWJuQ0p2bkgxaHJJWnZoa1BoNzd1YUhmQXQ3LWlwMm5EYl9TZzQxN1B3UTE1QVE5U0kxNlVJb0lhdmoxUm9DRkFvTnEwajhUYkJZZHJTZEdpbWdKV3ZacGxjSld3NEN4WGRNc1JySVdqcjJXNHlkSFluSDhZNlVlU2Rmcko5TkNiVmtzVGhkb2hlM1hjZi1nbEtpUGZ1ZGs1Y0hQX2ltZ01Id3IyQ3dqazFhQXF1WndybU5oY0c5cGdDZw?oc=5",
-        "pubDate": "2026-12-16T08:57:22+00:00",
         "source": "scanx.trade"
       },
       {
@@ -95,20 +83,32 @@
         "link": "https://news.google.com/rss/articles/CBMisgFBVV95cUxNYUJ3eHZXdEg2VGtvM05WTHFMVUJ0bVRzczFkQ2YwX2ozWFlkUjZtazFmVEZxUVJaTzZjOTZPQmw3clFLTVBINzNHbHpnaWJFbkZ1X2wzemdoMVNfNVQwN1BYUFF5MnJESVF2WFp0bVJJZ3pfR0xfUHhXREpXMGI3dGJsbENUSlc3YnpJdnFMdDV1dkhfTVlLQ2FpdUVXTU1XSVNlTWk5VEk0UG5PVEZZNFhB?oc=5",
         "pubDate": "2026-12-15T21:21:00+00:00",
         "source": "TradingView"
+      },
+      {
+        "title": "Japex to Buy US Tight Oil and Gas Assets for $320 Million - EnergyNow.com",
+        "link": "https://news.google.com/rss/articles/CBMikAFBVV95cUxOTW9lWkQ2UWwtZ0NVSlJ6UHU3VHl6bmwyWjJMRzlRaFdDMTQyUk9Rc285bmJ6Q2pmeTlodlVBTFY0bXZsQkpGaEdYa2xpU0dkTWx6a0dQaXRlWW1QMWVNR3lqVDRibXE1MjdCdE1XRGJxNXpjN2xIclc3RXkzRThQUEhSYzlRU3UyZmx0UkljcjI?oc=5",
+        "pubDate": "2026-12-15T16:13:39+00:00",
+        "source": "EnergyNow.com"
+      },
+      {
+        "title": "Gandhar Oil Refinery promoter Kunal Parekh acquires 10,000 shares - scanx.trade",
+        "link": "https://news.google.com/rss/articles/CBMivwFBVV95cUxNaVFRRFU3WVNFbGxHQmlqVVBQbEVZY09RWHE2ZTRGTmhrLXgwUjUtZ05pa00zamxJN0x3TWtidW85VjctRjZXTWJPa041OGg0NWpqSkFCbFlIWnhoaVlycHkxNEhmb1E1X1ZQRERWMXZ0N3NCZDRaeVVHOGhHd0VPREZPMHc0MWpVbVZDSkd1LS1VM1ljWG03c1RiMnRpY0JRbWphUk5wWHlLbWZYc1Frd3BiM2wtd1FVNVJOeUZHMA?oc=5",
+        "pubDate": "2026-12-15T10:04:58+00:00",
+        "source": "scanx.trade"
       }
     ],
-    "checked": "2026-12-16T14:27:39.100618+00:00"
+    "checked": "2026-12-16T22:21:59.165328+00:00"
   },
   "oil": {
-    "date": "2026-12-08",
-    "price": 84.21,
-    "previous": 83.58,
+    "date": "2026-12-15",
+    "price": 77.73,
+    "previous": 79.19,
     "source": "EIA"
   },
   "gas": {
-    "date": "2026-12-08",
-    "price": 3.09,
-    "previous": 2.54,
+    "date": "2026-12-15",
+    "price": 3.29,
+    "previous": 3.16,
     "source": "EIA"
   }
 }
