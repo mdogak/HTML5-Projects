@@ -32,12 +32,6 @@
         "source": "TradingView"
       },
       {
-        "title": "Press Release: CVR Energy Completes Transformative Acquisition of St. Paul Park and Mandan Refineries and Related Marketing Business From Marathon Petroleum - Moomoo",
-        "link": "https://news.google.com/rss/articles/CBMivgFBVV95cUxNTVVZTk9jZFV6blFEQ3FIWXoyTVNZcTFPaXhEMUNISTNFMGNKT2pTbGdFQUc0cVdkOGw0M2hvRG1VY1FRZFhNdURKOC13MjdDSjdHejVQZnVLVTk4bVhIMUZxeVE1NWtiYWV4X3ZlS0hiaHo3WmtVcml3R2J0YV9FVGZPT050M2MxV2JwODNhRHB3ZHJ0TGZMa1RjYTlEaEJDdTZRbXFBSEVrNmU4bVJyMEhNdloxVnhCUklUdUp3?oc=5",
-        "pubDate": "2026-12-15T21:21:00+00:00",
-        "source": "Moomoo"
-      },
-      {
         "title": "CVR Energy Completes Acquisition of St. Paul Park and Mandan Refineries and Related Marketing Business from Marathon Petroleum - www.marketscreener.com",
         "link": "https://news.google.com/rss/articles/CBMi5wFBVV95cUxOQ1FyUlFzMTFwaC13SXdPbHBUT2lNOWhCZ0F4dlJnajZ4TzFtUXdiNkRnRGJ3VVhJZWJISU1SVTZ0MmE0RWtVendXWWRoS3hsSTR1blp6S1NEbURKS2tHU0tYQzFJdnAxQU1ma1lKeWQ5OWpPV2Rndjd0NUxENXktVHRXWVd2U3RVTXpEa3ZiNTJ0ZlFyNEsyUVBqaEFzWDlKRFE3MHljSVB1LUFYbDBReWxBdlpPcENaV1Vhb0xEWDRNbjJtOXJiT1U1N21xR3A4aGpiRU9uVGZvaFdXRGFFLUtFVUZyTFk?oc=5",
         "pubDate": "2026-12-15T21:21:00+00:00",
@@ -50,10 +44,16 @@
         "source": "Pluang"
       }
     ],
-    "checked": "2026-12-18T12:45:07.143896+00:00"
+    "checked": "2026-12-18T17:54:35.027185+00:00"
   },
   "industry": {
     "articles": [
+      {
+        "title": "Tidewater Midstream and Infrastructure Ltd. completed the acquisition of remaining 35% stake in Tidewater Renewables Ltd. from minority shareholders. - www.marketscreener.com",
+        "link": "https://news.google.com/rss/articles/CBMi5gFBVV95cUxNMWZfMlZCdDZvWTRKdnRNTDdSQzRMQjJSZ1RJVGNCUkZFUllpRUp3U1kwQ1RtMkFuZmtnVlJ4V0s0UmFNcldPNncwWVlUTHBjQ0E2ZHVtU2VydGRnVUdld0FsR21VWW9sbVp2aFJwVzZmM21HUGI4bFRTS2pNYnN1UVRlbWIybWppbmhENVBiQmtfT2d4ZEMwbXRGRXVHTVR4cFd4alpzZEtMd3hHUDJZOXd3YWRxeHRZODRIbXNERnMxS2prblpRY09ZNGVEenE1MmRMb1Y0QVZyZ295VndzdTQ5V0tGdw?oc=5",
+        "pubDate": "2026-12-18T13:52:32+00:00",
+        "source": "www.marketscreener.com"
+      },
       {
         "title": "Japex to Buy US Tight Oil and Gas Assets for $320 Million - EnergyNow.com",
         "link": "https://news.google.com/rss/articles/CBMikAFBVV95cUxOTW9lWkQ2UWwtZ0NVSlJ6UHU3VHl6bmwyWjJMRzlRaFdDMTQyUk9Rc285bmJ6Q2pmeTlodlVBTFY0bXZsQkpGaEdYa2xpU0dkTWx6a0dQaXRlWW1QMWVNR3lqVDRibXE1MjdCdE1XRGJxNXpjN2xIclc3RXkzRThQUEhSYzlRU3UyZmx0UkljcjI?oc=5",
@@ -107,15 +107,9 @@
         "link": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxPbmpUdUtUVk0xZXgzY245a1pfZGlwTDc3RXdMQUtrYm8wblRuSnBjOEhpdG9uYXRJWU9YcXBSNGlEcElrZnItN01LNUZMQzQ5MmQzUFVDVmtmODM3U255c242Qk8yaGQ5eVRFdkdEOWJxaF8xVE1DaTF4TWYzNU9ydmlvcHItOW8yYk5z?oc=5",
         "pubDate": "2026-12-16T13:56:12+00:00",
         "source": "EnergyNow.com"
-      },
-      {
-        "title": "Biogen completes RayThera acquisition to expand immunology pipeline - scanx.trade",
-        "link": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxQQWJuQ0p2bkgxaHJJWnZoa1BoNzd1YUhmQXQ3LWlwMm5EYl9TZzQxN1B3UTE1QVE5U0kxNlVJb0lhdmoxUm9DRkFvTnEwajhUYkJZZHJTZEdpbWdKV3ZacGxjSld3NEN4WGRNc1JySVdqcjJXNHlkSFluSDhZNlVlU2Rmcko5TkNiVmtzVGhkb2hlM1hjZi1nbEtpUGZ1ZGs1Y0hQX2ltZ01Id3IyQ3dqazFhQXF1WndybU5oY0c5cGdDZw?oc=5",
-        "pubDate": "2026-12-16T08:57:22+00:00",
-        "source": "scanx.trade"
       }
     ],
-    "checked": "2026-12-18T12:45:07.143896+00:00"
+    "checked": "2026-12-18T17:54:35.027185+00:00"
   },
   "oil": {
     "date": "2026-12-15",
