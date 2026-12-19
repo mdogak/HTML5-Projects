@@ -6,7 +6,7 @@
 <title>Mental Health Check-In</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#fff;color:#10233e;font:16px system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;text-align:center}main{max-width:790px;margin:auto;padding:24px 12px max(24px,env(safe-area-inset-bottom))}h1{font-size:clamp(28px,6.5vw,48px);line-height:1.05;letter-spacing:-.04em;margin:8px 0 10px} .subtitle{color:#42566e;font-style:italic;font-size:clamp(15px,3.6vw,23px);margin:0}.accent{height:5px;width:36%;margin:12px auto 14px;background:#82bd56;border-radius:100%}svg{display:block;width:100%;height:auto;overflow:visible;touch-action:none;user-select:none;-webkit-user-select:none;cursor:grab}svg:active{cursor:grabbing}svg:focus-visible{outline:3px solid #446da0;border-radius:12px}svg text{pointer-events:none;font-family:system-ui,sans-serif;text-anchor:middle;font-weight:750;fill:#10233e}svg .detail{font-size:24px;font-weight:500}svg .zone{font-size:38px;font-weight:850}svg .white{fill:white} .hint{color:#56677a;font-size:14px;margin:4px 0 14px}.current{display:flex;align-items:center;justify-content:center;gap:9px;font-size:23px;font-weight:750;min-height:34px}.dot{width:14px;height:14px;border-radius:50%;background:#a7adb3}.save{font-size:14px;color:#506174;min-height:22px;margin:4px 0}.crisis{margin:16px 0;background:#eaf1f5;border-radius:18px;padding:15px 14px;line-height:1.45;font-size:15px;text-align:left}.crisis a{color:#10233e;font-weight:750}.immediate{font-weight:700}button{font:inherit;border:1px solid #a8b5c4;border-radius:12px;background:white;color:#10233e;padding:10px 16px;cursor:pointer}button:disabled{opacity:.5;cursor:default}.buttons{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin:12px 0}.privacy{font-size:12px;color:#56677a;line-height:1.45;max-width:520px;margin:8px auto}.stamp{margin:20px 0 0;padding:14px 0 0;border-top:1px solid #e0e5ea;color:#344961;font-size:14px}.stamp time{display:block;font-size:17px;font-weight:700;margin-top:4px}.alert{color:#9e2b28} [hidden]{display:none!important}h1{overflow-wrap:anywhere}dialog{width:min(92vw,430px);border:1px solid #c3cfd9;border-radius:18px;padding:22px;color:#10233e;background:white}dialog::backdrop{background:#10233e80}dialog h2{margin:0 0 16px}dialog label{display:block;text-align:left;font-weight:700;margin-bottom:6px}dialog input{width:100%;font:inherit;padding:12px;border:1px solid #a8b5c4;border-radius:10px}#createSession{background:#152d49;color:white;border-color:#152d49}.sessionActions{margin:30px 0 0;padding:18px 0 0;border-top:1px solid #e0e5ea}#newSession{background:white;color:#344961;border-color:#a8b5c4;font-size:14px}#newSession.replacing{color:#9e2b28;border-color:#c8a3a3}#replaceWarning{font-size:14px;line-height:1.5;color:#9e2b28;text-align:left}#createSession.replacing{background:#9e2b28;border-color:#9e2b28}
-.reminderSettings{margin:22px auto 0;padding:14px 16px;border:1px solid #d4dfe7;border-radius:14px;max-width:480px;text-align:left}.reminderToggle{display:flex;align-items:center;justify-content:space-between;gap:12px;cursor:pointer}.reminderToggle small{display:block;font-size:13px;color:#536779;margin-top:4px}.reminderToggle input{appearance:none;-webkit-appearance:none;width:48px;height:28px;flex:none;border-radius:30px;background:#aab5bf;position:relative;margin:0;cursor:pointer}.reminderToggle input:before{content:"";position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:white;transition:transform .12s}.reminderToggle input:checked{background:#467c32}.reminderToggle input:checked:before{transform:translateX(20px)}.reminderToggle input:focus-visible{outline:3px solid #446da0;outline-offset:3px}.reminderSettings .privacy{margin:8px 0 0}.reminderBanner{background:#eef4e8;border:1px solid #a4bd8c;border-radius:12px;padding:12px;margin:8px 0;color:#234329}.reminderBanner p{margin:4px 0 8px;font-size:14px}.reminderBanner button{font-size:13px;padding:6px 12px}html{overflow-y:auto;scroll-padding-bottom:calc(24px + env(safe-area-inset-bottom,0px))}main{padding-bottom:calc(32px + env(safe-area-inset-bottom,0px))}.sessionActions{margin:10px 0 12px;padding:0;border-top:0}#newSession{min-height:44px;max-width:100%;touch-action:manipulation}.stamp{margin-top:10px;padding-top:10px}.sessionActions .privacy{margin:5px auto}dialog{max-height:85dvh;overflow-y:auto}dialog button{min-height:44px}@media(max-width:480px){main{padding-top:12px}h1{margin-top:4px}.accent{margin:8px auto}.hint{margin-bottom:8px}.buttons{margin:6px 0}.buttons:has(>button[hidden]:first-child):not(:has(>button:not([hidden]))){display:none}}.sessionActions{display:flex;flex-direction:column;align-items:center;gap:7px}.sessionActions #share{min-height:44px;font-size:14px;touch-action:manipulation;max-width:100%;background:white;color:#344961;border-color:#a8b5c4}.reminderSettings+.reminderSettings{margin-top:10px}#monitorBanner{background:#edf2fa;border-color:#a3b5d0;color:#253d60}</style>
+.reminderSettings{margin:22px auto 0;padding:14px 16px;border:1px solid #d4dfe7;border-radius:14px;max-width:480px;text-align:left}.reminderToggle{display:flex;align-items:center;justify-content:space-between;gap:12px;cursor:pointer}.reminderToggle small{display:block;font-size:13px;color:#536779;margin-top:4px}.reminderToggle input{appearance:none;-webkit-appearance:none;width:48px;height:28px;flex:none;border-radius:30px;background:#aab5bf;position:relative;margin:0;cursor:pointer}.reminderToggle input:before{content:"";position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:white;transition:transform .12s}.reminderToggle input:checked{background:#467c32}.reminderToggle input:checked:before{transform:translateX(20px)}.reminderToggle input:focus-visible{outline:3px solid #446da0;outline-offset:3px}.reminderSettings .privacy{margin:8px 0 0}.reminderBanner{background:#eef4e8;border:1px solid #a4bd8c;border-radius:12px;padding:12px;margin:8px 0;color:#234329}.reminderBanner p{margin:4px 0 8px;font-size:14px}.reminderBanner button{font-size:13px;padding:6px 12px}html{overflow-y:auto;scroll-padding-bottom:calc(24px + env(safe-area-inset-bottom,0px))}main{padding-bottom:calc(32px + env(safe-area-inset-bottom,0px))}.sessionActions{margin:10px 0 12px;padding:0;border-top:0}#newSession{min-height:44px;max-width:100%;touch-action:manipulation}.stamp{margin-top:10px;padding-top:10px}.sessionActions .privacy{margin:5px auto}dialog{max-height:85dvh;overflow-y:auto}dialog button{min-height:44px}@media(max-width:480px){main{padding-top:12px}h1{margin-top:4px}.accent{margin:8px auto}.hint{margin-bottom:8px}.buttons{margin:6px 0}.buttons:has(>button[hidden]:first-child):not(:has(>button:not([hidden]))){display:none}}.sessionActions{display:flex;flex-direction:column;align-items:center;gap:7px}.sessionActions #share{min-height:44px;font-size:14px;touch-action:manipulation;max-width:100%;background:white;color:#344961;border-color:#a8b5c4}.reminderSettings+.reminderSettings{margin-top:10px}#monitorBanner{background:#edf2fa;border-color:#a3b5d0;color:#253d60}#smsBox [hidden],#smsStatus[hidden]{display:none!important}#smsBox p,#smsBox form,#smsBox details{font-size:14px;line-height:1.45;color:#405470}#smsBox input[type=tel]{display:block;width:100%;margin:5px 0 14px;border:1px solid #8293a4;padding:11px;border-radius:9px;font-size:16px}#smsBox code{overflow-wrap:anywhere}#smsBox button{width:100%}#smsStatus{max-width:480px;margin:12px auto;padding:12px;background:#fff2ee;border-radius:12px;color:#882023}#smsStatus p{margin:0 0 6px}#smsStatus a{display:inline-block;padding:12px;background:#84232b;color:white;border-radius:9px;margin:4px}#smsFeedback:empty{display:none}</style>
 </head>
 <body><main>
 <h1 id="sessionTitle">Mental Health Check-In</h1><p class="subtitle">A simple gauge for how I’m doing today</p><div class="accent"></div>
@@ -25,7 +25,7 @@
 <p class="hint" id="hint">Drag the needle or tap anywhere on the dial.</p>
 <div class="current" aria-live="polite"><span class="dot" id="dot"></span><span id="status">Not yet set</span></div>
 <p class="save" id="sync" role="status">Loading…</p>
-<section class="stamp" aria-label="Last adjustment">Last adjusted<time id="updated">Not yet adjusted</time></section>
+<aside id="smsStatus" role="status" hidden></aside><section class="stamp" aria-label="Last adjustment">Last adjusted<time id="updated">Not yet adjusted</time></section>
 <div class="buttons"><button id="migrateSession" hidden>Enable Online Sharing</button><button id="retry" hidden>Retry saving</button><button id="refresh" hidden>Refresh status</button></div>
 <section class="sessionActions"><button id="share" type="button" disabled>Copy Session Link</button><button id="newSession" type="button" aria-describedby="sessionWarning">Create New Session</button><p id="sessionWarning" class="privacy" hidden>Replaces the current session on this device with a new session and unique link. The previous session and link remain valid.</p></section>
 <dialog id="dialConfirm" aria-labelledby="dialConfirmTitle" aria-describedby="dialConfirmText">
@@ -43,8 +43,22 @@
 <p id="reminderNote" class="privacy">Uses your device’s local time. Reminders currently appear only while this app is open. This setting applies to this device and session.</p>
 </section>
 <section id="monitorSettings" class="reminderSettings" aria-label="Monitor check-ins">
-<label class="reminderToggle" for="monitorEnabled"><span><strong>Monitor check-ins</strong><small>Notify me when the dial changes</small></span><input id="monitorEnabled" type="checkbox" role="switch" aria-describedby="monitorNote"></label>
+<label class="reminderToggle" for="monitorEnabled"><span><strong>Browser notifications</strong><small>Notify me when the dial changes</small></span><input id="monitorEnabled" type="checkbox" role="switch" aria-describedby="monitorNote"></label>
 <p id="monitorNote" class="privacy">This is a separate setting for this device and session. Monitoring requires the app to be open and online synchronization for updates from other devices.</p>
+</section>
+<section id="smsBox" class="reminderSettings" aria-label="Need Help text contacts">
+<label class="reminderToggle" for="smsEnabled"><span><strong>Need Help texts</strong><small>When the dial enters red (75–100)</small></span><input type="checkbox" role="switch" id="smsEnabled"></label>
+<p id="smsNote" role="status"></p>
+<form id="smsForm" hidden>
+<label>Mobile number 1<input type="tel" autocomplete="off" id="phone1" placeholder="(303) 555-0123" maxlength="22"></label>
+<label>Mobile number 2 · Optional<input type="tel" autocomplete="off" id="phone2" placeholder="(303) 555-0124" maxlength="22"></label>
+<p>Use U.S. mobile numbers. Anyone with the session link can view and edit both numbers. The dial encrypts them before saving.</p>
+<label><input type="checkbox" id="smsConsent"> Both I and each contact agree to these texts. Message rates may apply. Reply STOP to opt out of automatic texts.</label>
+<p>Turn off and save to remove the numbers. Changes apply to future check-ins.</p>
+</form>
+<button id="savePhones" type="button" hidden>Save contacts</button>
+<p id="smsFeedback" role="status"></p>
+<details id="setupInfo" hidden><summary>Automatic texting setup</summary><p>The owner needs to connect an approved Twilio sender and authorize this session and its contacts. Only share this setup ID with the owner.</p><code id="setupId"></code></details>
 </section>
 </main>
 <script src="config.js"></script>
@@ -64,7 +78,7 @@ function render(v){position=v;const z=v===null?-1:Math.min(3,Math.floor(v/25));$
 function stamp(r){const t=$('updated');t.textContent=r?.updated?new Intl.DateTimeFormat('en-US',{dateStyle:'medium',timeStyle:'short'}).format(new Date(r.updated)):'Not yet adjusted';if(r?.updated)t.dateTime=r.updated;else t.removeAttribute('datetime')}
 function setSync(msg,error=false){$('sync').textContent=msg;$('sync').classList.toggle('alert',error)}
 function valid(r){return r&&typeof r.title==='string'&&r.title.trim().length>0&&r.title.length<=60&&((r.value===null&&r.updated===null)||(Number.isInteger(r.value)&&r.value>=0&&r.value<=100&&typeof r.updated==='string'&&Number.isFinite(Date.parse(r.updated))))}
-function apply(r){record=r;render(r?r.value:null);stamp(r);$('sessionTitle').textContent=r?.title||defaultTitle;ready=!!r;$('share').disabled=!r;updateSessionAction();syncReminderSettings();syncMonitorSettings()}
+function apply(r){record=r;render(r?r.value:null);stamp(r);$('sessionTitle').textContent=r?.title||defaultTitle;ready=!!r;$('share').disabled=!r;updateSessionAction();syncReminderSettings();syncMonitorSettings();showSms()}
 function updateSessionAction(){const replacing=!!location.hash;$('newSession').textContent=replacing?'Replace Current Session & Link':'Create New Session';$('newSession').classList.toggle('replacing',replacing);$('sessionWarning').hidden=!replacing;}
 function fromPointer(e){const p=svg.createSVGPoint();p.x=e.clientX;p.y=e.clientY;const q=p.matrixTransform(svg.getScreenCTM().inverse());const a=Math.atan2(Math.max(0,500-q.y),q.x-500)*180/Math.PI;return Math.round(Math.max(0,Math.min(100,(180-a)/1.8)))}
 svg.addEventListener('pointerdown',e=>{if(busy||pending||proposed!==null||e.button!==0)return;if(!ready){openSessionDialog('dial');return}drag=true;svg.setPointerCapture(e.pointerId);render(fromPointer(e));setSync('Release to review change');e.preventDefault()});
@@ -73,13 +87,20 @@ svg.addEventListener('pointerup',e=>{if(!drag)return;drag=false;render(fromPoint
 svg.addEventListener('pointercancel',()=>{if(drag){drag=false;apply(record);setSync('Adjustment canceled')}});
 svg.addEventListener('keydown',e=>{if(busy||pending||proposed!==null)return;const d={ArrowLeft:-1,ArrowDown:-1,ArrowRight:1,ArrowUp:1,PageDown:-10,PageUp:10};let v;if(e.key in d)v=Math.max(0,Math.min(100,(position??50)+d[e.key]));else if(e.key==='Home')v=0;else if(e.key==='End')v=100;else return;e.preventDefault();if(!ready){openSessionDialog('dial');return}render(v);reviewDial(v)});
 async function setSession(secret){migrationCandidate=null;$('migrateSession').hidden=true;if(!/^[a-f0-9]{64}$/.test(secret))throw Error('Invalid session link');const bytes=fromHex(secret);key=await crypto.subtle.importKey('raw',bytes,'AES-GCM',false,['encrypt','decrypt']);id=hex(new Uint8Array(await crypto.subtle.digest('SHA-256',bytes)));history.replaceState(null,'',location.pathname+location.search+'#'+secret);updateSessionAction();$('refresh').hidden=!endpoint}
-async function encrypt(r){const iv=crypto.getRandomValues(new Uint8Array(12));const cipher=await crypto.subtle.encrypt({name:'AES-GCM',iv},key,new TextEncoder().encode(JSON.stringify(r)));return {iv:b64(iv),cipher:b64(cipher)}}
+async function encrypt(r,contact=false){const iv=crypto.getRandomValues(new Uint8Array(12));const cipher=await crypto.subtle.encrypt({name:'AES-GCM',iv,...contact?{additionalData:new TextEncoder().encode('contacts')}:{}},key,new TextEncoder().encode(JSON.stringify(r)));return {iv:b64(iv),cipher:b64(cipher)}}
 async function decrypt(x){const plain=await crypto.subtle.decrypt({name:'AES-GCM',iv:un64(x.iv)},key,un64(x.cipher));const r=JSON.parse(new TextDecoder().decode(plain));if(!valid(r))throw Error('Invalid check-in');return r}
-async function load(){if(!id||busy||drag||pending||proposed!==null)return;const version=++readVersion;try{let r=null;if(endpoint){const response=await fetch(endpoint+'/checkin/'+id,{cache:'no-store',signal:AbortSignal.timeout(10000)});if(response.status!==404){if(!response.ok)throw Error();r=await decrypt(await response.json())}else{const x=localStorage.getItem(prefix+id);if(x){const local=await decrypt(JSON.parse(x));if(version!==readVersion||busy||drag||pending||proposed!==null)return;migrationCandidate=local;$('migrateSession').hidden=false;apply(null);setSync('An existing session is stored on this device. Choose Enable Online Sharing to transfer it.');return}}}else{const x=localStorage.getItem(prefix+id);if(x)r=await decrypt(JSON.parse(x))}if(version!==readVersion||busy||drag||pending||proposed!==null)return;migrationCandidate=null;$('migrateSession').hidden=true;const previous=record;apply(r);if(previous&&r&&previous.value!==r.value&&r.value!==null)notifyMonitor();setSync(r?(endpoint?'Synced online':'Saved on this device only'):(endpoint?'Session not found. Check the link or create a new session.':'Session unavailable on this device — online storage is not configured.'),!r)}catch{if(version===readVersion&&!busy&&!drag&&!pending&&proposed===null)setSync('Could not load session — displayed status may be outdated.',true)}}
+async function load(){if(!id||busy||drag||pending||proposed!==null)return;const version=++readVersion;try{let r=null,packet=null,list=[];if(endpoint){const response=await fetch(endpoint+'/checkin/'+id,{cache:'no-store',signal:AbortSignal.timeout(10000)});if(response.status!==404){if(!response.ok)throw Error();packet=await response.json();r=await decrypt(packet);list=await readPhones(packet.contacts)}else{const x=localStorage.getItem(prefix+id);if(x){const local=await decrypt(JSON.parse(x));if(version!==readVersion||busy||drag||pending||proposed!==null)return;migrationCandidate=local;$('migrateSession').hidden=false;apply(null);setSync('An existing session is stored on this device. Choose Enable Online Sharing to transfer it.');return}}}else{const x=localStorage.getItem(prefix+id);if(x)r=await decrypt(JSON.parse(x))}if(version!==readVersion||busy||drag||pending||proposed!==null)return;migrationCandidate=null;$('migrateSession').hidden=true;const previous=record;
+if(packet){
+ if(editing&&phoneIV!==(packet.contacts?.iv||null)){editing=false;$('smsFeedback').textContent='Contacts changed elsewhere. Review before editing.'}
+ if(baseIV!==packet.iv)smsResult='';
+ phones=list;phoneIV=packet.contacts?.iv||null;baseIV=packet.iv;smsReady=!!packet.smsReady
+}
+apply(r);if(previous&&r&&previous.value!==r.value&&r.value!==null)notifyMonitor();setSync(r?(endpoint?'Synced online':'Saved on this device only'):(endpoint?'Session not found. Check the link or create a new session.':'Session unavailable on this device — online storage is not configured.'),!r)}catch{if(version===readVersion&&!busy&&!drag&&!pending&&proposed===null)setSync('Could not load session — displayed status may be outdated.',true)}}
 function reviewDial(v){
  if(!ready||busy||pending||!record||proposed!==null)return;
  if(v===record.value){render(record.value);setSync(endpoint?'No change — saved position retained':'No change — saved position retained on this device');return}
- proposed=v;++readVersion;const category=names[Math.min(3,Math.floor(v/25))];
+ $('dialConfirmText').textContent=v>=75&&record.value<75?(phones.length&&smsReady?'Confirm to request a text to authorized contacts. Delivery is not guaranteed.':'No automatic text will be sent. Please reach out directly.'):'Did you mean to change the dial?';
+proposed=v;++readVersion;const category=names[Math.min(3,Math.floor(v/25))];
  $('dialProposed').textContent=category;
  $('dialProposed').style.color='#10233e';
  setSync('Awaiting confirmation — not saved');
@@ -94,7 +115,17 @@ $('cancelDial').onclick=cancelDialChange;
 $('dialConfirm').addEventListener('cancel',e=>{e.preventDefault();cancelDialChange()});
 $('confirmDial').onclick=()=>{if(proposed===null)return;const v=proposed;proposed=null;$('dialConfirm').close();void commit(v)};
 async function commit(v){if(!ready||busy||pending||!record)return;pending={title:record.title,value:v,updated:new Date().toISOString()};await save()}
-async function save(){if(busy||!pending)return;busy=true;++readVersion;$('newSession').disabled=true;$('retry').hidden=true;setSync('Saving…');try{const data=await encrypt(pending);if(endpoint){const res=await fetch(endpoint+'/checkin/'+id,{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify(data),signal:AbortSignal.timeout(12000)});if(!res.ok)throw Error()}else{localStorage.setItem(prefix+id,JSON.stringify(data))}apply(pending);pending=null;finishCreationPreference();setSync(endpoint?'Saved online':'Saved on this device only')}catch{setSync('Not saved — retry to save this session or adjustment.',true);$('retry').hidden=false}finally{busy=false;$('newSession').disabled=false}}
+async function save(){if(busy||!pending)return;busy=true;++readVersion;$('newSession').disabled=true;$('retry').hidden=true;setSync('Saving…');try{const data=await encrypt(pending);
+const entering=pending.value>=75&&record?.value<75;
+if(endpoint){
+ data.base=baseIV;data.previous=phoneIV;
+ if(entering&&phones.length&&smsReady)data.notify=phones;
+const res=await fetch(endpoint+'/checkin/'+id,{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify(data),signal:AbortSignal.timeout(20000)});
+ if(res.status===409){pending=null;setTimeout(()=>load().then(()=>setSync('Session changed. Check the latest dial and confirm again if needed. Text delivery unconfirmed.',true)),0);return}
+ if(!res.ok)throw Error();
+ const result=await res.json();baseIV=data.iv;smsReady=!!result.smsReady;
+ if(entering)smsResult=reportSms(result.results);else smsResult=pending.value>=75?'Already in red. No new text requested.':''
+ }else{localStorage.setItem(prefix+id,JSON.stringify(data))}apply(pending);pending=null;finishCreationPreference();setSync(endpoint?'Saved online':'Saved on this device only')}catch{if(pending?.value>=75){smsResult='Save and text delivery unconfirmed.';showSms()}setSync('Save unconfirmed. Retry to check. If you need help, call directly now.',true);$('retry').hidden=false}finally{busy=false;$('newSession').disabled=false}}
 $('migrateSession').onclick=async()=>{if(!endpoint||!id||busy||!migrationCandidate)return;if(!confirm('Transfer this encrypted session to online storage so other devices with its full link can access it?'))return;busy=true;++readVersion;$('newSession').disabled=true;$('migrateSession').disabled=true;try{const data=await encrypt(migrationCandidate);const res=await fetch(endpoint+'/checkin/'+id,{method:'PUT',headers:{'Content-Type':'application/json','If-None-Match':'*'},body:JSON.stringify(data),signal:AbortSignal.timeout(12000)});if(!res.ok&&res.status!==412)throw Error();migrationCandidate=null;$('migrateSession').hidden=true}catch{setSync('Could not transfer session. Try again.',true);return}finally{busy=false;$('newSession').disabled=false;$('migrateSession').disabled=false}await load()};
 $('retry').onclick=save;$('refresh').onclick=load;
 $('share').onclick=async()=>{if(!record||!location.hash)return;try{await navigator.clipboard.writeText(location.href);setSync(endpoint?'Private session link copied. Share only with people you trust.':'Link copied — this session is currently available only in this browser.',!endpoint)}catch{window.prompt('Copy the entire private session link. '+(endpoint?'Share only with trusted people.':'Online sharing is not configured.'),location.href)}};
@@ -104,7 +135,7 @@ $('newSession').onclick=()=>openSessionDialog();
 $('cancelSession').onclick=()=>{$('sessionDialog').close();creationPreference=null};
 $('sessionDialog').addEventListener('cancel',()=>{creationPreference=null});
 $('sessionForm').onsubmit=async e=>{e.preventDefault();if(busy||drag)return;const title=$('titleInput').value.trim();if(!title){$('titleInput').focus();return}preferenceAfterSave=creationPreference;creationPreference=null;if(preferenceAfterSave==='monitor')requestMonitorPermission();$('sessionDialog').close();busy=true;++readVersion;pending=null;$('retry').hidden=true;$('newSession').disabled=true;apply(null);try{await setSession(hex(crypto.getRandomValues(new Uint8Array(32))));pending={title,value:null,updated:null};$('sessionTitle').textContent=title}catch{setSync('Unable to create session.',true)}finally{busy=false;$('newSession').disabled=false}if(pending)await save()};
-async function init(){apply(null);$('privacy').textContent=endpoint?'Only the encrypted session title, latest percentage and adjustment time are stored. Anyone with the full private link can view and adjust it. Share it only with trusted people.':'Preview mode: each session is saved separately in this browser only. Online synchronization is not configured, so links cannot share data across devices.';setSync('Tap New Session to get started.');if(location.hash){try{await setSession(location.hash.slice(1));await load()}catch{setSync('Unable to open this session. Check the full link.',true)}}if(endpoint){setInterval(()=>{if(!document.hidden)void load()},15000)}document.addEventListener('visibilitychange',()=>{if(!document.hidden)void load()});window.addEventListener('storage',e=>{if(!endpoint&&id&&e.key===prefix+id)void load()})}
+async function init(){apply(null);$('privacy').textContent=endpoint?'The session title, latest dial reading, adjustment time and optional contacts are encrypted. Automatic texting shares numbers with the server and SMS provider when triggered. Anyone with the full private link can view and adjust it. Share it only with trusted people.':'Preview mode: each session is saved separately in this browser only. Online synchronization is not configured, so links cannot share data across devices.';setSync('Tap New Session to get started.');if(location.hash){try{await setSession(location.hash.slice(1));await load()}catch{setSync('Unable to open this session. Check the full link.',true)}}if(endpoint){setInterval(()=>{if(!document.hidden)void load()},15000)}document.addEventListener('visibilitychange',()=>{if(!document.hidden)void load()});window.addEventListener('storage',e=>{if(!endpoint&&id&&e.key===prefix+id)void load()})}
 // Reminders are a per-device, per-session preference; never uploaded.
 const reminderHours=[7,11,15,19];
 let reminderSession=null, reminderEnabled=false, dismissedSlot=null, activeSlot=null;
@@ -175,5 +206,61 @@ function finishCreationPreference(){
  if(f==='monitor')enableMonitoring(true);
 }
 if('serviceWorker' in navigator)navigator.serviceWorker.register('./notifications-sw.js').then(()=>navigator.serviceWorker.ready).then(r=>{notificationRegistration=r}).catch(()=>{});
+let baseIV=null,phoneIV=null,phones=[],smsReady=false,editing=false,smsResult='',savingPhones=false;
+function number(s){
+ const n=s.trim().replace(/[().\s-]/g,'').replace(/^\+?1(?=\d{10}$)/,'');
+ return /^[2-9]\d{2}[2-9]\d{6}$/.test(n)?'+1'+n:null
+}
+async function readPhones(box){
+ if(!box)return [];
+ const {numbers}=JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:un64(box.iv),additionalData:new TextEncoder().encode('contacts')},key,un64(box.cipher))));
+ if(!Array.isArray(numbers)||numbers.length>2||numbers.some(x=>typeof x!=='string'||number(x)!==x))throw Error();
+ return numbers
+}
+function showSms(){
+ const active=!!(ready&&endpoint&&id);
+ if(!active){editing=false;phones=[];baseIV=phoneIV=null;smsReady=false;smsResult='';$('smsFeedback').textContent=''}
+ if(!editing){
+ $('smsEnabled').checked=phones.length>0;
+ $('phone1').value=phones[0]||'';$('phone2').value=phones[1]||'';
+ $('smsConsent').checked=phones.length>0
+ }
+ const on=$('smsEnabled').checked;
+ $('smsForm').hidden=!active||!on;
+ $('savePhones').hidden=!active||(!on&&!phones.length);
+ $('savePhones').textContent=on?'Save contacts':'Remove contacts';
+ $('setupInfo').hidden=!active||smsReady;
+ $('setupId').textContent=active?id:'';
+ $('smsNote').textContent=!active?'Create or open an online session to add contacts.':!smsReady?'Manual only. Automatic SMS is not connected. In red, open each text and tap Send.':!phones.length?'No saved contacts.':'Only authorized numbers can receive automatic texts. One attempt per number per minute. Delivery is not guaranteed.';
+ const box=$('smsStatus');box.hidden=!(active&&(record.value>=75||pending?.value>=75));box.replaceChildren();
+ if(box.hidden)return;
+ const p=document.createElement('p');p.textContent=(smsResult||'Automatic delivery is unconfirmed.')+' Reach out directly now. Do not wait for a reply.';box.append(p);
+ phones.forEach((n,i)=>{const a=document.createElement('a');a.href='sms:'+n+(/iPhone|iPad|iPod/.test(navigator.userAgent)||navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1?'&':'?')+'body='+encodeURIComponent('I need help. Please call me now.');a.textContent='Text contact '+(i+1)+' · '+n.slice(-4);box.append(a)})
+}
+$('smsEnabled').onchange=()=>{if(!ready||!endpoint){$('smsEnabled').checked=false;if(!ready)openSessionDialog();return}editing=true;$('smsFeedback').textContent='Unsaved changes';showSms()};
+$('smsForm').oninput=e=>{editing=true;if(e.target.type==='tel')$('smsConsent').checked=false;$('smsFeedback').textContent='Unsaved changes'};
+$('smsForm').onsubmit=e=>{e.preventDefault();$('savePhones').click()};
+$('savePhones').onclick=async()=>{
+ if(!ready||busy||pending||drag||proposed!==null||savingPhones)return;
+ const note=$('smsFeedback'),on=$('smsEnabled').checked;
+ const nums=on?[$('phone1').value,$('phone2').value].filter(x=>x.trim()).map(number):[];
+ if(on&&(!nums.length||nums.includes(null)||new Set(nums).size!==nums.length)){note.textContent='Enter one or two different valid U.S. mobile numbers.';return}
+ if(on&&!$('smsConsent').checked){note.textContent='Confirm permission from each contact before saving.';return}
+ savingPhones=busy=true;++readVersion;note.textContent='Saving…';
+ const controls=document.querySelectorAll('#smsBox input,#savePhones,#newSession');controls.forEach(el=>el.disabled=true);
+ try{
+ const data=await encrypt({numbers:nums},true);
+ const res=await fetch(endpoint+'/checkin/'+id,{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify({...data,settings:true,base:baseIV,previous:phoneIV}),signal:AbortSignal.timeout(12000)});
+ if(!res.ok)throw Error();
+ smsReady=(await res.json()).smsReady;phones=nums;phoneIV=data.iv;editing=false;showSms();
+ note.textContent=on?(smsReady?'Contacts saved.':'Contacts saved for manual texting only.'):'Contacts removed.'
+ }catch{note.textContent='Save unconfirmed. Refresh and check contacts before trying again.'}
+ finally{controls.forEach(el=>el.disabled=false);savingPhones=busy=false}
+};
+function reportSms(arr){
+ if(!arr?.length)return 'No automatic text was sent.';
+ return arr.map((x,i)=>'Contact '+(i+1)+': '+(x==='accepted'?'SMS provider accepted the request. Delivery unconfirmed.':x==='limited'?'No text sent. One-minute limit reached.':x==='unknown'?'Send status unknown.':'Text not sent.')).join(' ')
+}
+
 void init();
 </script></body></html>
