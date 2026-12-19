@@ -1,0 +1,17 @@
+{
+  "name": "Check-In Dial",
+  "short_name": "Check-In",
+  "id": "./",
+  "scope": "./",
+  "start_url": "./",
+  "display": "standalone",
+  "theme_color": "#10233e",
+  "background_color": "#ffffff",
+  "icons": [
+    {
+      "src": "./dial-icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}
