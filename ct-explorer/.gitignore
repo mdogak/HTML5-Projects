@@ -1,0 +1,14 @@
+node_modules/
+.venv/
+*.ctpack
+*.dcm
+*.nii*
+*.zip
+*.glb
+*.obj
+*.stl
+*.usdz
+*.raw
+__pycache__/
+worker.txt
+app.js

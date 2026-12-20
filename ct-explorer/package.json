@@ -1,0 +1,11 @@
+{
+  "dependencies": {
+    "dicom-parser": "^1.8.21",
+    "esbuild": "^0.28.2",
+    "fflate": "^0.8.4",
+    "isosurface": "^1.0.0",
+    "nifti-reader-js": "^0.8.1",
+    "prettier": "^3.10.3",
+    "three": "^0.180.0"
+  }
+}

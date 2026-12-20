@@ -1,0 +1,499 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width,initial-scale=1,viewport-fit=cover"
+    />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; img-src data: blob:; style-src 'unsafe-inline'; script-src 'unsafe-inline' blob:; worker-src blob:; connect-src blob: data:"
+    />
+    <title>Strata • CT Explorer</title>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: #08121d;
+        color: #dae5f0;
+        font:
+          14px/1.45 system-ui,
+          sans-serif;
+        --a: #6ee6cc;
+        --line: #263747;
+        color-scheme: dark;
+      }
+      header,
+      footer,
+      .row,
+      summary,
+      label {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        flex-wrap: wrap;
+      }
+      header,
+      footer {
+        padding: 12px 20px;
+        justify-content: space-between;
+        border-bottom: 1px solid var(--line);
+      }
+      header strong {
+        font-size: 19px;
+        letter-spacing: 3px;
+      }
+      strong b,
+      summary,
+      output {
+        color: var(--a);
+      }
+      small,
+      footer,
+      .muted {
+        font-size: 12px;
+        color: #a3b6ca;
+      }
+      main {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) 310px;
+        height: calc(100dvh - 122px);
+      }
+      aside {
+        overflow: auto;
+        background: #0e1b29;
+        border-left: 1px solid var(--line);
+        padding: 0 16px 28px;
+      }
+      details {
+        border-bottom: 1px solid var(--line);
+        padding: 12px 0;
+      }
+      summary {
+        cursor: pointer;
+        font-weight: 600;
+        padding: 5px 0;
+      }
+      summary:after {
+        content: "+";
+        margin-left: auto;
+      }
+      details[open] > summary:after {
+        content: "−";
+      }
+      button,
+      select,
+      .btn,
+      a {
+        font: inherit;
+        color: #dceafa;
+        border-radius: 9px;
+        border: 1px solid #324657;
+        background: #172837;
+        cursor: pointer;
+        padding: 8px 11px;
+        max-width: 100%;
+        text-decoration: none;
+      }
+      button:hover,
+      .btn:hover,
+      button.on {
+        background: #234855;
+        border-color: var(--a);
+      }
+      .go {
+        background: var(--a);
+        color: #092729;
+        font-weight: 650;
+      }
+      button:disabled {
+        opacity: 0.4;
+        cursor: default;
+      }
+      input {
+        accent-color: var(--a);
+        min-width: 0;
+      }
+      input[type="range"] {
+        flex: 1;
+        width: 85px;
+      }
+      label,
+      .row {
+        margin: 7px 0;
+      }
+      label {
+        justify-content: space-between;
+      }
+      #grid {
+        display: grid;
+        min-width: 0;
+        min-height: 0;
+        grid-template: 100% /100%;
+        gap: 1px;
+        background: var(--line);
+      }
+      #grid.quad {
+        grid-template: 1fr 1fr/1fr 1fr;
+      }
+      .pane {
+        position: relative;
+        min-width: 0;
+        min-height: 0;
+        overflow: hidden;
+        background: #03080d;
+        display: grid;
+        place-items: center;
+      }
+      #stage {
+        background: radial-gradient(ellipse at 50% 48%, #203648, #0a1622 75%);
+      }
+      canvas {
+        display: block;
+        touch-action: none;
+      }
+      #stage canvas {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+      }
+      .tag,
+      #status,
+      #axes {
+        position: absolute;
+        z-index: 1;
+        left: 13px;
+        top: 12px;
+        pointer-events: none;
+        background: #07121cca;
+        padding: 5px 9px;
+        border-radius: 6px;
+        font-size: 12px;
+      }
+      #status {
+        top: auto;
+        bottom: 14px;
+        max-width: 92%;
+        color: var(--a);
+      }
+      #axes {
+        left: auto;
+        right: 10px;
+      }
+      #grid:not(.quad) .slice,
+      [hidden] {
+        display: none !important;
+      }
+      .slice input {
+        position: absolute;
+        bottom: 6px;
+        width: 86%;
+      }
+      .slice canvas {
+        max-height: 100%;
+        max-width: 100%;
+        cursor: crosshair;
+      }
+      .layer {
+        display: grid;
+        grid-template-columns: 1fr 64px;
+        align-items: center;
+      }
+      .layer label {
+        justify-content: flex-start;
+        cursor: pointer;
+      }
+      .layer input[type="range"] {
+        width: 64px;
+      }
+      .layer.active {
+        background: #254453;
+      }
+      #welcome {
+        width: min(90%, 460px);
+        z-index: 2;
+        background: #0d1b29ef;
+        padding: 26px;
+        border: 1px solid #364e61;
+        border-radius: 20px;
+      }
+      h1 {
+        font-size: 29px;
+        margin: 8px 0 10px;
+        letter-spacing: -1px;
+        line-height: 1.18;
+      }
+      p {
+        margin: 8px 0 14px;
+      }
+      footer {
+        border-top: 1px solid var(--line);
+      }
+      #info {
+        padding: 14px 0 0;
+      }
+      #pick {
+        color: #fff;
+        overflow-wrap: anywhere;
+      }
+      #layers details {
+        padding: 4px 0;
+      }
+      #layers summary {
+        color: #c6d7e5;
+        font-weight: 500;
+      }
+      .wide {
+        width: 100%;
+      }
+      #save {
+        color: var(--a);
+      }
+      @media (max-width: 760px) {
+        header,
+        footer {
+          padding: 7px 10px;
+        }
+        header strong {
+          font-size: 16px;
+        }
+        header small {
+          display: none;
+        }
+        main {
+          display: block;
+          height: auto;
+        }
+        #grid {
+          height: 57dvh;
+        }
+        #grid.quad {
+          height: 68dvh;
+        }
+        aside {
+          overflow: visible;
+        }
+        button,
+        select,
+        .btn {
+          padding: 9px;
+          font-size: 13px;
+        }
+        .tag,
+        #axes,
+        #status {
+          font-size: 10px;
+          left: 4px;
+          padding: 4px;
+        }
+        #axes {
+          left: auto;
+          right: 4px;
+          top: 32px;
+        }
+        #welcome {
+          padding: 16px;
+        }
+        h1 {
+          font-size: 23px;
+        }
+        .slice input {
+          bottom: 1px;
+        }
+        #status {
+          bottom: 5px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <strong><b>◈</b> STRATA <small> / CT EXPLORER</small></strong>
+      <div class="row">
+        <label class="btn" style="margin: 0"
+          >Open<input hidden id="files" multiple type="file" /></label
+        ><button id="quad">4 views</button><button id="clear">Clear</button>
+      </div>
+    </header>
+    <main>
+      <section id="grid">
+        <div id="stage" class="pane">
+          <span class="tag" id="tag">3D • Surface</span><span id="axes"></span>
+          <div id="welcome">
+            <small>LOCAL CT WORKSPACE</small>
+            <h1>Explore a scan in 3D</h1>
+            <p>
+              Open a CT pack, DICOM ZIP, axial DICOM files or NIfTI. Use a CT
+              pack on phones. Your scan stays in this tab.
+            </p>
+            <div class="row">
+              <label class="btn go" for="files">Choose files</label
+              ><label class="btn"
+                >Folder<input
+                  hidden
+                  id="folder"
+                  type="file"
+                  webkitdirectory
+                  multiple
+              /></label>
+            </div>
+            <div id="choose" hidden>
+              <select class="wide" id="series"></select>
+              <div class="row">
+                <select id="quality">
+                  <option value="256">Balanced</option>
+                  <option value="160">Light</option>
+                  <option value="512">Full • desktop</option></select
+                ><button id="load">Reconstruct</button>
+              </div>
+            </div>
+            <small
+              >For ordered PNG / JPEG stacks, select all images together.
+              Uncalibrated preview only.</small
+            >
+          </div>
+          <span id="status" role="status">Ready to open a study</span>
+        </div>
+      </section>
+      <aside>
+        <div id="info" class="muted">In memory only · No uploads</div>
+        <p id="pick"></p>
+        <details open>
+          <summary>Display</summary>
+          <select id="preset" class="wide">
+            <option value="density">Density surface</option>
+            <option value="vol">CT volume</option>
+            <option value="mip">Maximum intensity</option>
+          </select>
+          <div class="row">
+            <select id="view">
+              <option>Front</option>
+              <option>Back</option>
+              <option>Left</option>
+              <option>Right</option>
+              <option>Top</option>
+              <option>Bottom</option>
+              <option>Oblique</option></select
+            ><button id="reset">Reset</button><button id="spin">Spin</button
+            ><button id="full">Expand</button
+            ><button id="proj">Orthographic</button>
+          </div>
+          <label
+            >Density <output id="hu">280</output
+            ><input
+              type="range"
+              id="threshold"
+              min="-950"
+              max="1600"
+              value="280"
+          /></label>
+          <label>Opacity<input id="opacity" type="range" value="100" /></label>
+          <label
+            >Smoothing<input id="smooth" type="range" min="0" max="5" value="2"
+          /></label>
+          <label
+            >Mesh detail<select id="step">
+              <option value="1">High</option>
+              <option value="2">Light</option>
+            </select></label
+          >
+          <small
+            >Drag to rotate · Pinch to zoom · Two fingers to pan · Double tap to
+            center</small
+          >
+        </details>
+        <details id="anatomy" open>
+          <summary>Structures</summary>
+          <div class="row">
+            <button id="solo">Isolate</button><button id="hide">Hide</button
+            ><button id="show">Show all</button>
+          </div>
+          <div id="layers"></div>
+        </details>
+        <details>
+          <summary>Section planes</summary>
+          <div id="planes"></div>
+          <label
+            >Tilt first plane<input
+              type="range"
+              min="-90"
+              max="90"
+              value="0"
+              id="tilt" /></label
+          ><label
+            >Slab mm (0 = open)<input
+              type="range"
+              id="slab"
+              min="0"
+              max="250"
+              value="0" /></label
+          ><button id="animate">Sweep</button>
+          <button id="uncut">Remove cuts</button>
+          <p class="muted">
+            Cuts affect the view only. Mesh exports include the whole visible
+            structures.
+          </p>
+        </details>
+        <details>
+          <summary>Slices & measurements</summary>
+          <select id="window">
+            <option value="1600,400">Bone</option>
+            <option value="400,50">Soft tissue</option>
+            <option value="1500,-500">Lung</option></select
+          ><label
+            >Width<input
+              id="width"
+              type="range"
+              min="1"
+              max="4000"
+              value="1600" /></label
+          ><label
+            >Level<input
+              id="level"
+              type="range"
+              min="-1000"
+              max="1500"
+              value="400" /></label
+          ><select id="tool">
+            <option>Inspect</option>
+            <option>Distance</option>
+            <option>Angle</option>
+            <option>Triangle area</option>
+          </select>
+          <p id="point">Tap a surface or slice to sample.</p>
+          <small>Tap a result to rename it.</small>
+          <div id="records"></div>
+          <div class="row">
+            <button id="csv">CSV</button><button id="undo">Undo</button
+            ><button id="erase">Clear marks</button>
+          </div>
+        </details>
+        <details>
+          <summary>Export & AR</summary>
+          <div class="row" id="exports"></div>
+          <label
+            >AR scale<select id="scale">
+              <option value="1">Life size</option>
+              <option value="0.25">Quarter</option>
+            </select></label
+          >
+          <div id="save" style="margin-top: 16px"></div>
+          <small
+            >Exports may contain identifiable anatomy. Check mesh integrity
+            before printing.</small
+          >
+        </details>
+      </aside>
+    </main>
+    <footer>
+      Educational visualization only · Verify automated labels against source
+      images. <span>Not for diagnosis or treatment planning.</span>
+    </footer>
+    <!--PAYLOAD-->
+    <script src="app.js"></script>
+  </body>
+</html>
