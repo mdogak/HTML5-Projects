@@ -20,15 +20,15 @@
         "source": "Simply Wall St"
       },
       {
-        "title": "Marathon Petroleum Corp & Mplx Lp Complete Divestiture Of Minnesota And North Dakota Refineries And Related Midstream Assets - TradingView",
-        "link": "https://news.google.com/rss/articles/CBMimwJBVV95cUxNX21HcG5WaDAtVXNhN2hXaTZRTTdDVkpMaWRWc1U3QVlvVmVnc2FFN0JpajRhZlU2aE5RQ240bWFyVHdsZlJzOUcxQ25HWldYOU8tMXU5bzdMbVJ3Zi1aYjlkV0ZydUFDMmM2VWhwX2dqMHJVX1lJdXpKWnp4M0JnT3NIZzZxaUo0NEZPUEhVTDBSUkZLTmhvNzVuSllkZUMtNklBOW9OMEZ5VXoyWXkzbGk0ekFnOUxMYi1rMXFKVHQ1SHEtdkNOSXBrRlAtZ3NpVi1FSXFnVDVfWWQ0SGszUDFLSWhTQ3F6ZlhjcUJVQ2lKZlhmZXBwR1dXZjAyZnk2ODFqeHU4RzRmUW40ZWhSWElfQTkwV2JXM1FJ?oc=5",
-        "pubDate": "2026-12-15T23:06:20+00:00",
-        "source": "TradingView"
-      },
-      {
         "title": "CVR Energy Completes Transformative Acquisition of St. Paul Park and Mandan Refineries and Related Marketing Business From Marathon Petroleum - Yahoo Finance",
         "link": "https://news.google.com/rss/articles/CBMipwFBVV95cUxPdmtWZzBQVXc5VFlfRzVKVUlSZTBUcFRHb0ZTNmE2Q0dGZVpUN2VVRFgwU2U5cVZvNGNucFRPYllXTUZWYlVEY3lEUXFrMnkyeUxBVXlUSmFWUlNEanhCQU8zajFSME5NREZGaEdub080aGo3WUtKR201Zm5ibWtkLWtYWEd0aVZaeTd4Y1dmY3FaN3p0VG5KaHJUOHBKTXdDRmk4VWxUUQ?oc=5",
         "pubDate": "2026-12-15T21:21:00+00:00",
+        "source": "Yahoo Finance"
+      },
+      {
+        "title": "Marathon Petroleum Corp & MPLX LP Complete Divestiture of Minnesota and North Dakota Refineries and Related Midstream Assets - Yahoo Finance",
+        "link": "https://news.google.com/rss/articles/CBMikgFBVV95cUxQN2kyZ1BjSGFsbzFCd2JYZ1hvdnBXVElVYVhqekZQZVlyLXhUVklZTG90OFdvLUpMWldpQ2FlRVA0QjNya2R2SlJ1Sjc5UFBIcnZZbVd5UjFFN2VlS0hsVmphVDJHR2Vqem5tYzQtSXV5Wm5GNU53OFRIMVcwQndaSmxkNm9HRkV0cl9pZ1B4cS1SZw?oc=5",
+        "pubDate": "2026-12-15T21:15:00+00:00",
         "source": "Yahoo Finance"
       },
       {
@@ -44,10 +44,22 @@
         "source": "Hart Energy"
       }
     ],
-    "checked": "2026-12-24T08:51:49.303026+00:00"
+    "checked": "2026-12-24T16:30:07.114895+00:00"
   },
   "industry": {
     "articles": [
+      {
+        "title": "Year in Review: Devon Energy exiting Eagle Ford in sale to Crescent was a Deal of the Week - The Business Journals",
+        "link": "https://news.google.com/rss/articles/CBMiogFBVV95cUxNYnZ5d3NOQ21sM1Bfd28zb0ZjaW5zSEZMNXRyNDg2QzJ0dWcxWkxkNDFmdU5LQ1NfWGU5MlNCTjdlM0Y0WFNsZi1JSWFNRk9hTDZTd0ZGbDVzejZfYm05NmNZUUp2bTVoc3o4eEZOcDBRRzNYZGltY1RIRmw0TFQ1c2stR2VsdXhsUVAyaEEwWmJvYmZocUd6dXd4QjRpdG00NVE?oc=5",
+        "pubDate": "2026-12-24T13:00:00+00:00",
+        "source": "The Business Journals"
+      },
+      {
+        "title": "How Is Finbar Group (ASX:FRI) Expanding Its Residential Development Pipeline Following the Ascot Site Acquisition? - Kalkine",
+        "link": "https://news.google.com/rss/articles/CBMi5AFBVV95cUxPUWxHSkdpUjc3S2oxcURrdGpWT0hfcEYwYk9feEpIdTFXYkJjdEpfdGRUZTNLWWZPS252VklaZllsRzUzUzJZOTVoVDJLRFRLX19NY21XZ0t5MXEwbVRiakJhSWRYSEVSalBmZHhhaTNWckNZU2dSMTZUMmM2OG1ISzJKQjNQc2ExdjNBckgycDEwcVRhNm9BcVhfSGtlUGtxcFZZVVBtSkVBdTBLSVdLX3ZhNXg2RmZoOFFwSTczN3plZ0FsOHI2ZFZENUNib2tPWnllblJrUEtsUmttRDlvem5nSmY?oc=5",
+        "pubDate": "2026-12-24T10:09:00+00:00",
+        "source": "Kalkine"
+      },
       {
         "title": "SSR Mining Completes Roxmore Acquisition, Adds Converse Gold Project to Nevada Pipeline - Minichart",
         "link": "https://news.google.com/rss/articles/CBMi_AFBVV95cUxQNEZJdkdUY2plbzkwQ0hZaXVxOXgtTEJkejRHVWlFWmNhbjRySjRLSGVNakZ1MmY2SHR1S29lZ0RfdHlpdExNeFR6bF9LSXZpYUY3cnN1WGx3NDZJZlFlTDZ1MEp0b0plQmpYdTdZTVdjblBXLW5qaHQyaGRHdDdDTjlnSUFTb3JDUDZOa3UtcTZoX3N6UjlvVDQ3UENjaE00dVFXR2FCdjNyc3RwOHBBMURoa0NYbmM1NlJTVHpaSmVqMlBmT2ZsZVVJVWpxa3NXR0toVWotazFCZGVnRTdRVDltMmd3WGd4QzdvbXVlS01kdnJGazVOZUh2WEE?oc=5",
@@ -95,21 +107,9 @@
         "link": "https://news.google.com/rss/articles/CBMiygJBVV95cUxQZzVIdGxpM0lYdGZOdVN3OGJlcEpObTdCbDdhbDhZaW45dlM4V3dKNHJwbkwyLTFNSXhkVk5yMzY1XzhaQ090LVpyMVRucHV4c2ozS1haZE45SERQckpjTDNSdU1iV1RLU1RvTHY2WTV5RnM4bmc4WXpJdE9FNTNlLUZaTXcxcTRCN1kyTmlKdTJoTEI5MkVEVkpVbTBrYW53ZVV0WWtSaWE5MlREaVlkbDZ1Ym9MWmdVS0FjN1dMOGpsWnhyQ3RCUUhKdVI4SlFwMzJUb2wyYUNtM3d5S09oR2NXcWZTXzVIaWhsSkVkcS1BU0IwbXdWUU5ha2I3TndPRXlyaDZOU1NILVJhajBVVnBKZGtkOGFVUHBma1pLZXNMenBGbmg1bEFZZENqRDd1bzc4WHhycDNuMF8xbzNITkp1M0xNdmk0MWfSAc8CQVVfeXFMUHNieDlTak40VHhQNjFuc3QtMUI1V0JoSG5OMXJJVWM2dGlSR0d6bXhYdC04cDF1YlJ1ZVpJZ2FUMzBna29HOVpEdXNjUkN2MWF1NEZadzR4QndLVUZNREpzckVhbEFUUXkxb3MwRm5PMGhnQUVObjgwdHE2LUpxMklwXzFRZVdKLXJ3STQybnRNU2JTdmRzbVFFOERXeDU1S3dLbHg0bG4zUlJsa2U1cTBTWVdtN290MHAtRGpBUHp0dXFBUTZldXg0aGF4STNidGl0TTdZZEp2MlI3ZndqQjFJcE5aQ182UWRxeFlhbWtOMmY0NHNzSnJPQ1Rubml4di1DSXpoejVSNG9UQUxGOE8weWxFZDZkQzEzX3BodElyNk9SVlQ1cFFma3oxckhtR3BOLWpKRlhsUGxjVGphejZnOGFhX0l0TWd0cmdRTkE?oc=5",
         "pubDate": "2026-12-22T18:57:25+00:00",
         "source": "The Manila Times"
-      },
-      {
-        "title": "Icahn Enterprises 8-K: CVR Energy Closes $4.8B Refinery Acquisition, Brett Icahn Resigns - Minichart",
-        "link": "https://news.google.com/rss/articles/CBMi-wFBVV95cUxQTGhYeGJJaGo4b0hqWVlZM1MxVWEtd3VvYXVPbzlOUGNHUWFrV05LbmgtQzFYaWw2aHE4WWtKMllvNDItRXZ1TXNNZ1N2bWVsaXlCTExmRlVqUjJBTkh4VmhlRWFYRXVRLWFDdmV6WGZhMWhkTVNpSDFuRktDNHVVYkVYdjRkWF9naUt5N1dqYU5pVWlVZHpZRHVqMVlsVVh4aldIX0U3aXB1c1RuM3NlamhFSE9xcTdMaHNaUmR4YTdxajRmSm53Vl9SN0pHT05RWEJJR05FWE5sZEhrQy1vS3cwMU0tcXJuRHgyMmdEbVBfOHczZ2ZRWWVSRQ?oc=5",
-        "pubDate": "2026-12-22T18:18:00+00:00",
-        "source": "Minichart"
-      },
-      {
-        "title": "Tidewater Midstream And Infrastructure Is An Opportunity Post-Merger (TSX:TWM:CA) - Seeking Alpha",
-        "link": "https://news.google.com/rss/articles/CBMirgFBVV95cUxONjh6M3FZOGdsRUltZFlyTmU5UTYtZjV0cUdHNXAxSzBfZ3V4VkhJY3FGakpRd2R5Q1VJclphM0VuRGNwZnI3RnNMbDJmY0wwYVBLaEdkczhrZ3dMR3Jlc3Utd00wN1cwTk9DaWhpQmRXVFFYVUs3bjNHbzdDM0VQU0J0alZIcER0V3ZhUWxzQk82Z2l6eDRCejJEUGgzbE5nNHNSeUExZzh5SU5CS1E?oc=5",
-        "pubDate": "2026-12-22T17:36:03+00:00",
-        "source": "Seeking Alpha"
       }
     ],
-    "checked": "2026-12-24T08:51:49.303026+00:00"
+    "checked": "2026-12-24T16:30:07.114895+00:00"
   },
   "oil": {
     "date": "2026-12-15",
