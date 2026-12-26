@@ -32,7 +32,7 @@
         "source": "Yahoo Finance"
       }
     ],
-    "checked": "2026-12-25T16:35:40.034378+00:00"
+    "checked": "2026-12-26T01:47:25.964365+00:00"
   },
   "industry": {
     "articles": [
@@ -46,6 +46,12 @@
         "title": "M&A: Williams Agrees to Buy Momentum Midstream for $5.5 Billion - EnergyNow.com",
         "link": "https://news.google.com/rss/articles/CBMikgFBVV95cUxNaHh5Rkhxdmw3U0lqSFJyQll3NTRmR1gzR2J6M2pxeHhCckRCOWlsdWdHRHdCRDlUZHk2bURFb3RiVXhWOVF0el93andESkVKUkVfZ2V4SUE2QXg0bVdOakxsWWJPRVY3Vkc3dnlzT0FHWGdBaVVrVmJ4VEdFWWFTNXpZb0xVQVhicVl6ZnY4LXRHZw?oc=5",
         "pubDate": "2026-12-24T16:26:31+00:00",
+        "source": "EnergyNow.com"
+      },
+      {
+        "title": "Japex to Buy US Tight Oil and Gas Assets for $320 Million - EnergyNow.com",
+        "link": "https://news.google.com/rss/articles/CBMikAFBVV95cUxOTW9lWkQ2UWwtZ0NVSlJ6UHU3VHl6bmwyWjJMRzlRaFdDMTQyUk9Rc285bmJ6Q2pmeTlodlVBTFY0bXZsQkpGaEdYa2xpU0dkTWx6a0dQaXRlWW1QMWVNR3lqVDRibXE1MjdCdE1XRGJxNXpjN2xIclc3RXkzRThQUEhSYzlRU3UyZmx0UkljcjI?oc=5",
+        "pubDate": "2026-12-24T16:24:10+00:00",
         "source": "EnergyNow.com"
       },
       {
@@ -67,12 +73,6 @@
         "source": "AD HOC NEWS"
       },
       {
-        "title": "Japex to Buy US Tight Oil and Gas Assets for $320 Million - EnergyNow.com",
-        "link": "https://news.google.com/rss/articles/CBMikAFBVV95cUxOTW9lWkQ2UWwtZ0NVSlJ6UHU3VHl6bmwyWjJMRzlRaFdDMTQyUk9Rc285bmJ6Q2pmeTlodlVBTFY0bXZsQkpGaEdYa2xpU0dkTWx6a0dQaXRlWW1QMWVNR3lqVDRibXE1MjdCdE1XRGJxNXpjN2xIclc3RXkzRThQUEhSYzlRU3UyZmx0UkljcjI?oc=5",
-        "pubDate": "2026-12-23T21:52:21+00:00",
-        "source": "EnergyNow.com"
-      },
-      {
         "title": "ONEOK to Buy Brazos Midstream’s Permian Midland Basin Assets for $4.43 Billion - EnergyNow.com",
         "link": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxQYUo3UC1YaFZpUVdubWVTc2hObTI5RXpSWHJfeENhOVhLY0F4RzZnb2c0SUg3WjJpN253MFJhYTJIUVJGXzRic1pQai1jLVZwYWl0V2FkN09DTUcwNmxHVFdCMkRuSloyZUZWSDVBNGwwSzNsazN1OGNXNDhXaTBFWUVfdVoxdC12SkRYSzFRQmkzaExFN1Z6WVVWQTJReDAxcHBjMDBVXzlQRnc?oc=5",
         "pubDate": "2026-12-23T21:49:01+00:00",
@@ -85,10 +85,10 @@
         "source": "Sahi"
       },
       {
-        "title": "Can CVI's Refinery Deal Deliver Lasting Cash Flow Growth? - Nasdaq",
-        "link": "https://news.google.com/rss/articles/CBMikAFBVV95cUxQS2d4LXZXMktKX0I3ZGxuOTdSMm5yV1hwLW43aDJsRmt5RUk2NU83OFppckNGZ2VOenV0TVEtYlo5TzZPUGp1V1NSX0w4aDlLVnkxamo2V045bU1yT1gzQkd6NjhyTDdWUUIwVkR2TVFxbUIyRGotb29UUl96b01hTVZMQ0owWUxjcy1xVkY5cGM?oc=5",
+        "title": "Can CVI's Refinery Deal Deliver Lasting Cash Flow Growth? - Yahoo Finance",
+        "link": "https://news.google.com/rss/articles/CBMilgFBVV95cUxNMHQ3SzhpQzFwU1VRQURnU1AtajJDRzdZSWpzT2ZnS1VKRWZOcm9KY0xJbDM3ODk0cHZyZmNDLVFVRkVZWFhmMWJkQ1lDTmJ2QTg3b1lfODdLd2FzdnNIQUo3a0hoN0hKdW5ac0hKVEp5cDB6elB5V0hVSTVsMzVSZjhJUjQzVjUtVjRtUzAxd3NUZzByMGc?oc=5",
         "pubDate": "2026-12-23T12:52:00+00:00",
-        "source": "Nasdaq"
+        "source": "Yahoo Finance"
       },
       {
         "title": "PharmaCorp Closes Previously Announced Acquisition of a PharmaChoice Canada-Bannered Pharmacy in Western Canada and Provides Acquisition Pipeline Update - The Manila Times",
@@ -97,7 +97,7 @@
         "source": "The Manila Times"
       }
     ],
-    "checked": "2026-12-25T16:35:40.034378+00:00"
+    "checked": "2026-12-26T01:47:25.964365+00:00"
   },
   "oil": {
     "date": "2026-12-15",
