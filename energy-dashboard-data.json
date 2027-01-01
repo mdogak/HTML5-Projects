@@ -2,10 +2,10 @@
   "company": {
     "articles": [
       {
-        "title": "Marathon Petroleum vs. CVR Energy: Who Wins the Refinery Deal? - Yahoo Finance",
-        "link": "https://news.google.com/rss/articles/CBMikwFBVV95cUxNM3VjUVE1cGRvU0tiODV6YlNfSEtfTUhJX3dZWXZLTVFWQnM2NG5mMWNGMTFVVWIzcTM2ejFfTXZUMFBHM2lNc25rSldqdzFrSlZNR3VYUTU2cWZMbFQ2WW05N2Yzb1RZS2lOUjlObDF1bWIxRFQ2RlRUNi1MWWViN0JmT3NISkdCenI4UkFkNTZLakk?oc=5",
-        "pubDate": "2026-12-29T12:07:00+00:00",
-        "source": "Yahoo Finance"
+        "title": "Marathon Petroleum vs. CVR Energy: Who Wins the Refinery Deal? - Zacks Investment Research",
+        "link": "https://news.google.com/rss/articles/CBMiogFBVV95cUxQY3prMkdHV1BVbm9aX241dlVxT2RvejJmY2RWZzNhVUxtdzIzWGh4bjNRLWk4MTBvSS1sSVFCUlkxVVU0bUdnX1ZqbVlfcU16UWhMQlByTmZiY2x0cF9YS2Rrc3NwSFo1ZzN3TjFmeEc1RWJkMUVoVzB1NjdLaFZaTHJBLVQwd24ycV9pQlF1bjNReVRDalhITzdhZmNweWlVcWc?oc=5",
+        "pubDate": "2026-12-29T14:33:35+00:00",
+        "source": "Zacks Investment Research"
       },
       {
         "title": "Year in Review: CVR Energy buys refineries from Marathon Petroleum for $4.2B was a Deal of the Week - The Business Journals",
@@ -26,14 +26,20 @@
         "source": "Yahoo Finance"
       }
     ],
-    "checked": "2027-01-01T02:10:37.893197+00:00"
+    "checked": "2027-01-01T09:46:28.420173+00:00"
   },
   "industry": {
     "articles": [
       {
+        "title": "Indian Army Enters 2027 With Nearly Rs 10 Lakh Crore Modernisation Pipeline, 140 Acquisition Schemes Receive In-Principle Approval - Swarajya",
+        "link": "https://news.google.com/rss/articles/CBMi8wFBVV95cUxNMXBjUWJmQmhYUXNreWM0WlRrSE54bmZkejV0RTMtUUVUTVhSZ1NSdVBleTFTUUcyM3JacVBIVkVpMFN3aWFfeU9NaGM1eUVTX3Y0MWFhc0hMX2t3LWdGUDg3amJaWGZCX3J3eFBfZWIzcHp6MEhvYVJJMURfaldHVEdVbktVOEk5MzZjQkc2U2VOQ0xmSUFxNnZ4aEdVZWNSY1ZYMmpMOXJ6SHpPVXBNRDc5N0JiWE84Mm9EekdRVHluaEt4MGhfY2M1TElQb3NCMWpYcnJ1WFlQa3JKR3pmWjY2QzY5ZnA2SWFSRnEwUUtGRlHSAYMCQVVfeXFMTVFBYkE4dGRPSlNJWHZ4UENWYTR6cHZiQkliRXc2WnRBWUVBNlRIeFZUcjNnNzJZV3JoRUJpWU9mQXh6aEJ0dGE1UEFnQjFDN0Q5LUF5VGFfZzZxMXdvWjljMnJkMEdXQnVUNG9EVEJXRE1BZS1GNHViTE8zcC0yTVl6bTh3T2FxS0pnVUZLVEJQSUpVZ3BKejlUME9DUFlZZGpsaEEtWTBGY0NoQ2Zqa0htbG5lRFRTNFU3UkJHRnUyS19MWDJJMXdobWZmamtiY1FLV1VUNlhmYXBkSVFuSm9Fb3Vpczk2OW5acTBJbW9WX1BZWU5mNjN0M0diUElhVU80dw?oc=5",
+        "pubDate": "2027-01-01T03:38:44+00:00",
+        "source": "Swarajya"
+      },
+      {
         "title": "Magnolia Oil & Gas Is in Lead to Acquire WildFire for Over $4 Billion - EnergyNow.com",
         "link": "https://news.google.com/rss/articles/CBMingFBVV95cUxPWmtLY0dNdjktSzUzMTNMeUZkb0Fqa2poNE14bmpUeS0xM00yODIzT2lHLXJnNmFreHoza0dybS1femRMV1FET1ZFbFBwcG1sSXNMeVR0QzZCclUxazBRVjF5X21kalpPUThLZU1kNFpJU3ZvN25QNWd3cjh6RzQ2ZlJvTDdrdmRWVzNwcFRiSFFjVVlHRXFicl9YSmtVQQ?oc=5",
-        "pubDate": "2026-12-31T17:49:56+00:00",
+        "pubDate": "2026-12-31T18:42:59+00:00",
         "source": "EnergyNow.com"
       },
       {
@@ -83,15 +89,9 @@
         "link": "https://news.google.com/rss/articles/CBMi3gFBVV95cUxPQnBwNHlDYWFqeE9kTVMtMS1MSU9qVm14VWJ6ai1vd29uaHZJYkNtZW9DMmF1dXpwcTJ3bjNIYm9Bbm1hUlNaWExjeU91UEFsWU1fN2VQZXhfbERnNFp3TDctWmFJYmlLd1dxOGVEWkRtcm0xYjM5d0NlQzNvMDNVQ0E5VjAwRFNPQm1lMkpzdHdBMHpPaGJSc1BHRDh1WHJrX01yMEdZM2cycjI0TGNsS1RTeHppTTdhOC1BWFQxdmN6cDlDNzdGWmxUbVlqVGFXLWdSOFM2bmNNMS11a3c?oc=5",
         "pubDate": "2026-12-30T05:21:00+00:00",
         "source": "VisionMonday.com"
-      },
-      {
-        "title": "Asian Energy Services begins integration of Oilmax Energy after merger takes effect - ET EnergyWorld",
-        "link": "https://news.google.com/rss/articles/CBMi6gFBVV95cUxPWTVmVkJrWm9PcUNuSW1ybTVaeXdvTWM2UUJIcDJDQ09hajJyQzdyU0RWalFybXFieVVNMlgzaXpqR1VJT3pmU2pXdU5abWFiRUpOaXhrdDVQRGNOWWFSanUtXzNUVjJUUHJJc0ROSERjamgzeHlacm1YUThUMVNhaF92bnE3MGFXMlZGVGhzaHZRTFpHMnZqZWF1b0pYdmQ1eHBCS1pEREN3b2ZSLTZxVGZkd0tnNHZUUDBWU3QwdnZscnZvMURpLURRX2tid3RXMGh6Q21sQ25Wb1h5Sk4tRS1hdnR3aGZ3bVHSAe8BQVVfeXFMTk5TdloyZ21vR21LeThrM2NGWDA0T1NzYlVKanJzd0ZmRnFFYVczalpuTDN2ejRYdFoyZWZ0dWxQcUQtS0V6eEt6ekctM0dhMUpObmV5WC1jcUFFNERxakVHUExKZUNPaUU5UVFULU9tSUtMWnV3akhNamdQX3MtSW1Bd19ra3hjTkJTRUFQSC1XS2VoUU1HbHhKd2F4UXJ2NmM4S3N2NHdMNXRhVUwyREJBMmpSNE1LZVhQT3VxZTlkSUtfanNvQmZCckdWX0xsZUNnSzV1T20zSWlxVElQRWEtY25xRGU1cl9FYVhmck0?oc=5",
-        "pubDate": "2026-12-29T23:34:00+00:00",
-        "source": "ET EnergyWorld"
       }
     ],
-    "checked": "2027-01-01T02:10:37.893197+00:00"
+    "checked": "2027-01-01T09:46:28.420173+00:00"
   },
   "oil": {
     "date": "2026-12-15",
